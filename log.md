@@ -2,6 +2,10 @@
 
 One `## YYYY-MM-DD` section per day, newest first, prose bullets (OKF v0.2 reserved file). Record changes to the layout, rules and tools here. Memories go to `memory/`, progress goes to `handoff/CURRENT.md`.
 
+## 2026-11-29
+
+- Documentation follows the releases, no change to the tools: the skill's `::GENE{}` says `v:3.3` (it stayed at 3.2 through 3.3.0 and 3.3.1), synced to the five instruction files and `hermes/skills/`; README (en, zh) gains the 3.2 section and the 3.2.1 and 3.3.1 notes, the zh README gains 3.3, and its 3.1 section no longer carries the 3.2 test count; the bootstrap commit message names the template instead of 3.0; CITATION.cff `date-released` is 2026-11-26, the day of 3.3.1. `.gitattributes` keeps `BRAIN.md` and the grammar cards LF on every checkout: on Windows with `core.autocrlf` the CR bytes took `BRAIN.md` from 1992 to 2007 bytes and `check` warned against the 2000-byte gate on a fresh template.
+
 ## 2026-11-26
 
 - Mem-Forever 3.3.1, the Hermes plugin after the second catalog review (https://github.com/NousResearch/hermes-agent/pull/155307): the brain repository's own git hooks are never run by the provider. It commits and pushes with `--no-verify` and runs the template's gate itself through its pinned engine first: `review --staged` and `check` before a commit, and before a push that carries memory the pre-push guard (private paths in the diff, `brain.allowPush.<remote>`, `remote-check <url>`), with the same refusals and the same one-time confirmation. The test replaces `tools/hooks/pre-commit` and `pre-push` with scripts that leave a marker and checks that a commit, a refused commit (an exclusion without `out:`), a refused push (a remote the engine cannot classify) and a confirmed push never run them. README and the module docstring say so, and name the one lookup the push guard makes (api.github.com or gitee.com, repository name only).

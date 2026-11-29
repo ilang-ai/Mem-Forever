@@ -114,7 +114,7 @@ git init -q -b main
 python -X utf8 tools/brain.py init .     # ledger, log/, hooks; nothing existing is overwritten
 python -X utf8 tools/brain.py check
 git add -A
-git commit -q -m "init: brain from Mem-Forever 3.0"
+git commit -q -m "init: brain from the Mem-Forever template"
 # Then create an EMPTY PRIVATE repository on GitHub and run:
 #   git remote add origin https://github.com/YOU/brain.git
 #   git push -u origin main
@@ -126,7 +126,7 @@ bash (macOS, Linux):
 git clone --depth 1 https://github.com/ilang-ai/Mem-Forever.git brain \
  && cd brain && rm -rf .git && git init -q -b main \
  && python3 -X utf8 tools/brain.py init . && python3 -X utf8 tools/brain.py check \
- && git add -A && git commit -q -m "init: brain from Mem-Forever 3.0"
+ && git add -A && git commit -q -m "init: brain from the Mem-Forever template"
 # Then create an EMPTY PRIVATE repository on GitHub and run:
 #   git remote add origin https://github.com/YOU/brain.git && git push -u origin main
 ```
@@ -321,6 +321,12 @@ Numbers are from real tokenizers and real conversations, not estimates; dates ar
 ### What's new in 3.3
 
 - **A chat export is the owner's words too.** `brain.py log owner <deepseek_data-….zip> --from deepseek` reads DeepSeek's official export (format version 3, the one `deepseek-ai/chat-demo` writes and checks): every conversation's kept branch, the owner's questions only, one `::EVENT{}` each on the day of the question with the UTC stamp and the attachment names kept, `src:` making the import idempotent. The tool does not decrypt anything and reads no one's machine: the owner exports, the owner imports, into the owner's private repository. brain.py 2.3, 45 scenarios.
+- **3.3.1: the Hermes provider runs the gate itself.** A brain's own hooks run its own, unpinned `tools/brain.py`, which `git pull` and the upstream sync can change. The Hermes memory provider no longer runs them: it commits and pushes with `--no-verify` and first runs the same gate through its pinned engine, `review --staged` and `check` before a commit and the pre-push guard before a push that carries memory, with the same refusals and the same one-time confirmation. From the second catalog review of [NousResearch/hermes-agent#155307](https://github.com/NousResearch/hermes-agent/pull/155307); 43 plugin checks.
+
+### What's new in 3.2
+
+- **Completion by elimination: the `::EXCLUDE{}` block.** A gap in memory is closed by elimination, never by recall: list the candidates, strike each one a constant refutes (`out:`), write what is left (`left:`). `brain.py review` refuses an exclusion without `out:`, `candidates` or `left`; `brain.py verify` checks that each refuting constant names something the brain can see; `evidence confirm <id>` turns `left` into a `::FACT{}` confirmed by the owner and keeps the exclusion as the trail, and `left:none` leaves the gap open and says so. `brain.py paste` tells a no-tool model to hand gaps back as exclusions, never as filled-in facts. brain.py 2.2, 43 scenarios; the block is registered in the canon by iLang 5.0.11.
+- **3.2.1: the Hermes plugin runs its own pinned engine.** `hermes/engine/brain.py` is a byte-identical copy of `tools/brain.py` (the tests and CI check it), run with the brain as `--repo`; the brain's own `tools/brain.py` is never executed by the plugin. git and the engine get a minimal environment (PATH, HOME, locale, `GIT_*`, `SSH_*`, `GPG_*`, proxies, `BRAIN_*`), so Hermes's provider keys reach neither; `ledger_verify` left the model tool, and a row's verify command is the owner's to run. From the first catalog review of [NousResearch/hermes-agent#155307](https://github.com/NousResearch/hermes-agent/pull/155307); 38 plugin scenarios.
 
 ### What's new in 3.1
 
