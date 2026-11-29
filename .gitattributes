@@ -1,2 +1,4 @@
 tools/hooks/* text eol=lf
 *.sh text eol=lf
+BRAIN.md text eol=lf
+rules/GRAMMAR-CARD*.md text eol=lf

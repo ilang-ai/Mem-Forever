@@ -89,7 +89,7 @@ git init -q -b main
 python -X utf8 tools/brain.py init .     # ledger, log/, hooks; nothing existing is overwritten
 python -X utf8 tools/brain.py check
 git add -A
-git commit -q -m "init: brain from Mem-Forever 3.0"
+git commit -q -m "init: brain from the Mem-Forever template"
 # 然后在 GitHub 上新建一个「空的、私有的」仓库，再跑：
 #   git remote add origin https://github.com/YOU/brain.git
 #   git push -u origin main
@@ -101,7 +101,7 @@ bash（macOS、Linux）：
 git clone --depth 1 https://github.com/ilang-ai/Mem-Forever.git brain \
  && cd brain && rm -rf .git && git init -q -b main \
  && python3 -X utf8 tools/brain.py init . && python3 -X utf8 tools/brain.py check \
- && git add -A && git commit -q -m "init: brain from Mem-Forever 3.0"
+ && git add -A && git commit -q -m "init: brain from the Mem-Forever template"
 # 然后在 GitHub 上新建一个「空的、私有的」仓库，再跑：
 #   git remote add origin https://github.com/YOU/brain.git && git push -u origin main
 ```
@@ -277,6 +277,16 @@ $$r = h / a \ge 0.30 \quad\text{且没有 done 项碰到边界} \Rightarrow \tex
 
 ## 6. 版本
 
+### 3.3 新在哪
+
+- **聊天导出也算主人的原话。** `brain.py log owner <deepseek_data-….zip> --from deepseek` 读 DeepSeek 官方导出（格式版本 3，`deepseek-ai/chat-demo` 写出并校验的那种）：每个会话只取保留下来的那条分支、只取主人的提问，每条一个 `::EVENT{}`，落在提问当天，UTC 时间戳和附件名都留着，`src:` 让重复导入不多加东西。工具不解密任何东西、不读任何人的机器：主人自己导出、自己导入，进主人自己的私有仓库。brain.py 2.3，45 个场景。
+- **3.3.1：Hermes 提供者自己跑闸门。** 大脑仓库自带的钩子跑的是仓库里那份没钉版本的 `tools/brain.py`，`git pull` 和上游同步都可能改它。Hermes 记忆提供者不再跑这些钩子：提交和推送带 `--no-verify`，事先用自己钉住的引擎把同一道闸门跑一遍，提交前 `review --staged` 和 `check`，推带记忆的提交前跑推送护栏，拒法和一次性确认都跟钩子一样。来自 [NousResearch/hermes-agent#155307](https://github.com/NousResearch/hermes-agent/pull/155307) 的第二轮收录评审；插件 43 项检查。
+
+### 3.2 新在哪
+
+- **靠排除补缺：`::EXCLUDE{}` 块。** 记忆里的缺口靠排除来补，不靠回忆：列出候选，用常数划掉能被否定的（`out:`），写下剩下的（`left:`）。`brain.py review` 拒掉缺 `out:`、`candidates` 或 `left` 的排除；`brain.py verify` 核对每个否定常数指向的东西大脑看得见；`evidence confirm <id>` 把 `left` 升成主人确认的 `::FACT{}`，排除块留作轨迹，`left:none` 让缺口照旧开着并写明。`brain.py paste` 告诉没有工具的模型：缺口交回排除块，不要填成事实。brain.py 2.2，`tools/test_brain.py` 43 个场景（加排除三个：无 out 的 EXCLUDE 被 review 拒、verify 报否定常数指向空处、evidence confirm 把 left 升 FACT 并留轨迹；left:none 不生成 FACT）；这个块由 iLang 5.0.11 登记进正典。
+- **3.2.1：Hermes 插件跑自己钉住的引擎。** `hermes/engine/brain.py` 是 `tools/brain.py` 逐字节相同的副本（测试和 CI 都核），以大脑仓库为 `--repo` 运行；大脑仓库自己的 `tools/brain.py` 插件从不执行。git 和引擎只拿到最小环境（PATH、HOME、语言区域、`GIT_*`、`SSH_*`、`GPG_*`、代理、`BRAIN_*`），Hermes 的服务商密钥两边都看不到；`ledger_verify` 退出了模型工具，门的验证命令归主人在终端里跑。来自 [NousResearch/hermes-agent#155307](https://github.com/NousResearch/hermes-agent/pull/155307) 的第一轮收录评审；插件 38 个场景。
+
 ### 3.1 新在哪
 
 - **一个值三态。** 明文只在进程里；**静态编码**在 `env/keys.env`（`enc1:`，用 `env/pepper` 可逆，pepper 是 init 写一次、随仓库提交的 32 个随机字节；防误泄露，不是加密）；配对时才封。`ledger encode` 把 3.0 的明文行转过去，`ledger decode` 只凭仓库把所有值明文打给主人。
@@ -284,7 +294,7 @@ $$r = h / a \ge 0.30 \quad\text{且没有 done 项碰到边界} \Rightarrow \tex
 - **扫描改收割。** `memory/` `soul/` `handoff/` 里的钥匙形字符串是一条 WARN，不再拒提交；`ledger harvest` 把它变成一扇门（正文换成 `{{DOOR}}`，值编码存起来，`verify:none` 等主人说怎么验）；`migrate-cc` 顺手收割搬过来的东西。`log/` 一行不动。来源：Opus 5.5 与 4.6 对 3.0.0 的评审（2026-11-08），342 个迁移文件里 145 处命中拒了 136 次提交。
 - **证据也有来源。** `evidence add` 默认记 `owner_claimed`，带 `--transcript` 在主人发言里找到才记 `owner_verbatim`；`evidence confirm <q>` 是主人本人背书。两样都没有的，按 `agent_inferred` 读。
 - **同一份评审里的小事：** 不声明范围时 `unlock` 从交接单取范围，两边都没有就拒；克隆后钩子没开 `check` 会提醒（每台机器跑一次 `init .`）；`paste` 遮而不拒；自测不留目录。
-- **brain.py 2.2**，`tools/test_brain.py` 43 个场景（3.2 加排除三个：无 out 的 EXCLUDE 被 review 拒、verify 报否定常数指向空处、evidence confirm 把 left 升 FACT 并留轨迹；left:none 不生成 FACT）。设计记录 MEM-FOREVER-3-1-THREE-STATES v1.0（2026-11-08），主人留在仓库外；正典 SECRETS 行在 ilang-spec 5.0.10 跟上。
+- **brain.py 2.1**，`tools/test_brain.py` 37 个场景。设计记录 MEM-FOREVER-3-1-THREE-STATES v1.0（2026-11-08），主人留在仓库外；正典 SECRETS 行在 ilang-spec 5.0.10 跟上。
 
 ### 3.0 新在哪
 

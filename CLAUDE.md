@@ -1,6 +1,6 @@
 # mem-forever
 
-::GENE{mem-forever|v:3.2|spec:ilang-v5.0}
+::GENE{mem-forever|v:3.3|spec:ilang-v5.0}
   T:this_repo_is_user_memory
   T:verify_the_ledger_before_the_handoff
   T:read_handoff_first
