@@ -237,17 +237,32 @@ def main() -> int:
         ok(not again._dirty(), "initialize of the next session commits the leftover memory file")
         ok(_git(brain, "log", "-1", "--format=%s").stdout.startswith("mem-forever (previous session)"), "the leftover commit names the previous session")
 
-        # the brain's own hooks never run: commit and push go through the pinned engine's gate, not tools/hooks
+        # no hook of the brain runs, of any kind: every git call of the provider and of its engine uses the plugin's
+        # empty engine/no-hooks; the gate is the pinned engine's. Marker hooks of every kind the upstream sync could add.
         hooks_dir = brain / "tools" / "hooks"
         hook_marker = brain / "hook-ran.txt"
-        hook_text = "#!/bin/sh\necho ran > \"$(git rev-parse --show-toplevel)/hook-ran.txt\"\nexit 99\n"
-        saved_hooks = {name: (hooks_dir / name).read_bytes() for name in ("pre-commit", "pre-push")}
-        for name in saved_hooks:
-            (hooks_dir / name).write_text(hook_text, encoding="utf-8", newline="\n")
+        hook_names = ("pre-commit", "prepare-commit-msg", "commit-msg", "post-commit", "pre-push", "post-rewrite",
+                      "post-checkout", "post-merge", "pre-rebase", "reference-transaction", "pre-auto-gc")
+        saved_hooks = {name: (hooks_dir / name).read_bytes() for name in hook_names if (hooks_dir / name).is_file()}
+        for name in hook_names:
+            (hooks_dir / name).write_text("#!/bin/sh\necho " + name + " >> \"$(git rev-parse --show-toplevel)/hook-ran.txt\"\nexit 0\n",
+                                          encoding="utf-8", newline="\n")
             if os.name != "nt":
                 os.chmod(hooks_dir / name, 0o755)
         ok(_git(brain, "config", "core.hooksPath").stdout.strip() == "tools/hooks",
            "the brain has the template's hooks installed (core.hooksPath tools/hooks)")
+        ok((HERE / "engine" / "no-hooks").is_dir() and not any(p.name in hook_names for p in (HERE / "engine" / "no-hooks").iterdir()),
+           "the plugin ships engine/no-hooks, a hooks directory with no hook in it")
+        ok("core.hooksPath=" + str(plugin.NO_HOOKS) in provider._env().get("GIT_CONFIG_PARAMETERS", ""),
+           "the environment git and the engine get points core.hooksPath at engine/no-hooks")
+        # control: --no-verify alone skips pre-commit but post-commit still fires, so the marker hooks are live
+        control = _git(brain, "commit", "-q", "--no-verify", "--allow-empty", "-m", "control")
+        fired = hook_marker.read_text(encoding="utf-8").split() if hook_marker.is_file() else []
+        ok(control.returncode == 0 and "post-commit" in fired and "pre-commit" not in fired,
+           f"control: a plain git commit --no-verify in the brain still runs post-commit ({fired})")
+        hook_marker.unlink()
+        _git(brain, "reset", "-q", "--soft", "HEAD~1")
+        hook_marker.unlink(missing_ok=True)
         (brain / "memory" / "note-two.md").write_text("---\ntype: project\nname: note-two\ndescription: a note\n---\n\nsecond note\n", encoding="utf-8")
         gated = json.loads(provider.handle_tool_call("mem_forever", {"action": "commit", "text": "hooks are not ours"}))
         ok(gated.get("ok") and gated["saved"].get("committed") == 1 and not hook_marker.exists(),
@@ -271,8 +286,44 @@ def main() -> int:
         ok(pushed.get("pushed") and not hook_marker.exists()
            and _git(remote_dir, "rev-parse", branch).stdout.strip() == _git(brain, "rev-parse", "HEAD").stdout.strip(),
            f"once the owner confirmed the remote the push goes through with --no-verify and the brain's pre-push hook never ran ({pushed})")
-        for name, data in saved_hooks.items():
-            (hooks_dir / name).write_bytes(data)
+        # pull --rebase at session start: a commit on the remote and a leftover here, so the local commit is rewritten
+        subprocess.run(["git", "--git-dir", str(remote_dir), "symbolic-ref", "HEAD", f"refs/heads/{branch}"], check=True)
+        _git(brain, "branch", "-q", "--set-upstream-to", f"origin/{branch}")  # as a brain cloned from its remote has
+        other = Path(tmp) / "other"
+        subprocess.run(["git", "clone", "-q", str(remote_dir), str(other)], check=True)
+        for key, value in (("user.name", "mem-forever test"), ("user.email", "test@example.invalid"),
+                           ("commit.gpgsign", "false")):
+            _git(other, "config", key, value)
+        (other / "memory" / "note-remote.md").write_text("---\ntype: project\nname: note-remote\ndescription: from another machine\n---\n\nremote note\n", encoding="utf-8")
+        _git(other, "add", "memory/note-remote.md")
+        _git(other, "-c", "core.hooksPath=" + os.devnull, "commit", "-q", "-m", "from another machine")
+        _git(other, "-c", "core.hooksPath=" + os.devnull, "push", "-q", "origin", "HEAD")
+        (brain / "memory" / "note-three.md").write_text("---\ntype: project\nname: note-three\ndescription: a note\n---\n\nthird note\n", encoding="utf-8")
+        rebased = plugin.MemForeverProvider({"repo": str(brain)})
+        rebased.initialize("session-0004", hermes_home=str(home), platform="cli", agent_context="primary")
+        rebased.shutdown()
+        local_log = _git(brain, "log", "--format=%s", "-5").stdout
+        ok("from another machine" in local_log and "mem-forever (previous session)" in local_log and not hook_marker.exists(),
+           "session start commits the leftover and pulls with --rebase, and no post-rewrite, post-checkout, post-commit or reference-transaction hook runs"
+           + f" ({local_log.splitlines()}, hooks fired: {hook_marker.read_text(encoding='utf-8').split() if hook_marker.exists() else []})")
+        # the git the engine starts gets the same setting through the environment
+        (brain / "memory" / "note-four.md").write_text("---\ntype: project\nname: note-four\ndescription: a note\n---\n\nfourth note\n", encoding="utf-8")
+        _git(brain, "add", "memory/note-four.md")
+        engine_like = subprocess.run(["git", "-C", str(brain), "commit", "-q", "-m", "as the engine commits"],
+                                     capture_output=True, text=True, env=provider._env(), check=False)
+        ok(engine_like.returncode == 0 and not hook_marker.exists(),
+           "a plain git commit with the environment the engine gets runs no pre-commit, post-commit or other hook")
+        # the first clone runs with the same empty hooks directory
+        cloned = plugin.MemForeverProvider({"repo": str(Path(tmp) / "cloned-brain"), "remote": str(remote_dir)})
+        cloned.initialize("session-0005", hermes_home=str(home), platform="cli", agent_context="primary")
+        cloned.shutdown()
+        ok((Path(tmp) / "cloned-brain" / "BRAIN.md").is_file() and not (Path(tmp) / "cloned-brain" / "hook-ran.txt").exists(),
+           "a brain given only as a remote is cloned with the plugin's empty hooks directory")
+        for name in hook_names:
+            if name in saved_hooks:
+                (hooks_dir / name).write_bytes(saved_hooks[name])
+            else:
+                (hooks_dir / name).unlink()
 
         # subagent and cron runs never write
         sub = plugin.MemForeverProvider({"repo": str(brain)})

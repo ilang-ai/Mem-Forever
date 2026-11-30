@@ -2,6 +2,10 @@
 
 One `## YYYY-MM-DD` section per day, newest first, prose bullets (OKF v0.2 reserved file). Record changes to the layout, rules and tools here. Memories go to `memory/`, progress goes to `handoff/CURRENT.md`.
 
+## 2026-11-30
+
+- Mem-Forever 3.3.2, the Hermes plugin after the third catalog review (https://github.com/NousResearch/hermes-agent/pull/155307): `--no-verify` skips only pre-commit, commit-msg and pre-push, so post-commit, post-rewrite, post-checkout, reference-transaction and the other hooks could still run from the brain's `tools/hooks`. Every git call of the provider, the first clone included, now runs with `core.hooksPath` set to the plugin's empty `hermes/engine/no-hooks`, and `_env()` puts the same setting in `GIT_CONFIG_PARAMETERS` for the git the engine starts. The plugin test drops marker hooks of eleven kinds and shows a plain `--no-verify` commit still fires post-commit while the provider's commit, push, `pull --rebase`, first clone and an engine-environment commit fire none.
+
 ## 2026-11-29
 
 - Documentation follows the releases, no change to the tools: the skill's `::GENE{}` says `v:3.3` (it stayed at 3.2 through 3.3.0 and 3.3.1), synced to the five instruction files and `hermes/skills/`; README (en, zh) gains the 3.2 section and the 3.2.1 and 3.3.1 notes, the zh README gains 3.3, and its 3.1 section no longer carries the 3.2 test count; the bootstrap commit message names the template instead of 3.0; CITATION.cff `date-released` is 2026-11-26, the day of 3.3.1. `.gitattributes` keeps `BRAIN.md` and the grammar cards LF on every checkout: on Windows with `core.autocrlf` the CR bytes took `BRAIN.md` from 1992 to 2007 bytes and `check` warned against the 2000-byte gate on a fresh template.

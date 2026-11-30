@@ -22,10 +22,13 @@ executed by the provider. git and the engine get a minimal environment (PATH, HO
 ``GIT_*``, ``SSH_*``, ``GPG_*``, proxies, ``BRAIN_*``), not Hermes's provider keys. Ledger
 verification, which runs each row's own ``verify`` command, is not a model action.
 
-The brain repository's own git hooks (``tools/hooks``, which run its unpinned ``tools/brain.py``)
-are never run: the provider commits and pushes with ``--no-verify`` and runs the same gate
-through its pinned engine first, ``review --staged`` and ``check`` before a commit, ``remote-check``
-before a push that carries memory to a remote the owner has not confirmed once. Nothing leaves the
+No git hook of the brain repository ever runs (``tools/hooks``, which run its unpinned
+``tools/brain.py``, or any other): every git call of the provider, the first clone included, runs with
+``core.hooksPath`` set to this plugin's empty ``engine/no-hooks`` directory, and the environment handed
+to git and the engine carries the same setting, so the git the engine runs is covered too. The
+provider runs the template's gate itself through its pinned engine, ``review --staged`` and ``check``
+before a commit, ``remote-check`` before a push that carries memory to a remote the owner has not
+confirmed once, and commits and pushes with ``--no-verify``. Nothing leaves the
 machine except git traffic to the brain's own remote and that one visibility lookup of the remote
 (api.github.com or gitee.com, repository name only). The provider
 holds no credentials: the ledger lives in the brain, encoded at rest (reversible, not
@@ -52,7 +55,7 @@ from agent.memory_provider import MemoryProvider, RecallStatus, spawn_context_th
 logger = logging.getLogger(__name__)
 
 NAME = "mem-forever"
-VERSION = "3.3.1"
+VERSION = "3.3.2"
 TEMPLATE = "https://github.com/ilang-ai/Mem-Forever"
 LABEL = "Mem-Forever"
 
@@ -65,6 +68,11 @@ _PRIVATE_RE = re.compile(r"^(soul|memory|handoff|vault|env|log|pair|projects|mir
 
 # The engine the provider runs: this plugin's pinned copy of the template's tools/brain.py.
 ENGINE = Path(__file__).resolve().parent / "engine" / "brain.py"
+
+# The hooks directory of every git call the provider and its engine make: an empty directory of this plugin,
+# so no hook of the brain repository, of any kind (tools/hooks or .git/hooks), ever runs.
+NO_HOOKS = Path(__file__).resolve().parent / "engine" / "no-hooks"
+_NO_HOOKS_ARGS = ("-c", f"core.hooksPath={NO_HOOKS}")
 
 # What git and the engine see of Hermes's environment: the user's PATH, home, locale, git, ssh and
 # gpg settings, proxies and BRAIN_* variables. Provider API keys and the rest stay with Hermes.
@@ -525,13 +533,18 @@ class MemForeverProvider(MemoryProvider):
     def _env(self) -> dict[str, str]:
         """The environment handed to git and the engine: PATH, home, locale, git/ssh/gpg settings, proxies
         and ``BRAIN_*`` (``_ENV_KEEP``, ``_ENV_PREFIXES``). Nothing else of Hermes's environment, so no
-        provider key reaches the engine, git, or the hooks a brain repository installs."""
+        provider key reaches the engine or git. It also sets ``core.hooksPath`` to the plugin's empty
+        ``engine/no-hooks`` for every git process, the engine's included (``GIT_CONFIG_PARAMETERS``)."""
         env = {k: v for k, v in os.environ.items() if k in _ENV_KEEP or k.startswith(_ENV_PREFIXES)}
         env.setdefault("GIT_TERMINAL_PROMPT", "0")
         env.setdefault("GIT_SSH_COMMAND", "ssh -o BatchMode=yes")
         env["PYTHONIOENCODING"] = "utf-8"
         env["PYTHONUTF8"] = "1"
         env.setdefault("BRAIN_AGENT", "hermes")
+        # Every git the provider or its engine starts runs with the plugin's empty hooks directory. git reads
+        # GIT_CONFIG_PARAMETERS as it reads -c and passes it on to the git it starts; ours comes last, so it wins.
+        entry = "'" + f"core.hooksPath={NO_HOOKS}".replace("'", "'\\''") + "'"
+        env["GIT_CONFIG_PARAMETERS"] = (env.get("GIT_CONFIG_PARAMETERS", "").strip() + " " + entry).strip()
         return env
 
     def _engine(self, *args: str, text: Optional[str] = None, timeout: int = _ENGINE_TIMEOUT) -> dict[str, Any]:
@@ -564,7 +577,7 @@ class MemForeverProvider(MemoryProvider):
 
     def _git(self, *args: str, timeout: int = _GIT_TIMEOUT) -> subprocess.CompletedProcess:
         return subprocess.run(
-            ["git", "-C", str(self._repo), *args], capture_output=True, text=True, encoding="utf-8",
+            ["git", *_NO_HOOKS_ARGS, "-C", str(self._repo), *args], capture_output=True, text=True, encoding="utf-8",
             errors="replace", timeout=timeout, env=self._env(), stdin=subprocess.DEVNULL, check=False,
         )
 
@@ -696,7 +709,7 @@ class MemForeverProvider(MemoryProvider):
         self._repo.parent.mkdir(parents=True, exist_ok=True)
         try:
             proc = subprocess.run(
-                ["git", "clone", "-q", remote, str(self._repo)], capture_output=True, text=True,
+                ["git", *_NO_HOOKS_ARGS, "clone", "-q", remote, str(self._repo)], capture_output=True, text=True,
                 encoding="utf-8", errors="replace", timeout=300, env=self._env(), stdin=subprocess.DEVNULL,
                 check=False,
             )

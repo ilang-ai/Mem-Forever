@@ -281,6 +281,7 @@ $$r = h / a \ge 0.30 \quad\text{且没有 done 项碰到边界} \Rightarrow \tex
 
 - **聊天导出也算主人的原话。** `brain.py log owner <deepseek_data-….zip> --from deepseek` 读 DeepSeek 官方导出（格式版本 3，`deepseek-ai/chat-demo` 写出并校验的那种）：每个会话只取保留下来的那条分支、只取主人的提问，每条一个 `::EVENT{}`，落在提问当天，UTC 时间戳和附件名都留着，`src:` 让重复导入不多加东西。工具不解密任何东西、不读任何人的机器：主人自己导出、自己导入，进主人自己的私有仓库。brain.py 2.3，45 个场景。
 - **3.3.1：Hermes 提供者自己跑闸门。** 大脑仓库自带的钩子跑的是仓库里那份没钉版本的 `tools/brain.py`，`git pull` 和上游同步都可能改它。Hermes 记忆提供者不再跑这些钩子：提交和推送带 `--no-verify`，事先用自己钉住的引擎把同一道闸门跑一遍，提交前 `review --staged` 和 `check`，推带记忆的提交前跑推送护栏，拒法和一次性确认都跟钩子一样。来自 [NousResearch/hermes-agent#155307](https://github.com/NousResearch/hermes-agent/pull/155307) 的第二轮收录评审；插件 43 项检查。
+- **3.3.2：大脑仓库的钩子一个都不跑。** `--no-verify` 只跳过一部分钩子，`post-commit`、`post-rewrite`、`post-checkout` 等仍会从大脑仓库的 `tools/hooks` 跑起来。现在 Hermes 提供者的每条 git 调用（包括第一次克隆）都把 `core.hooksPath` 指向插件自带的空目录 `engine/no-hooks`，它的引擎起的 git 也通过环境变量拿到同一设置；闸门仍由钉住的引擎来跑。来自 #155307 的第三轮收录评审。
 
 ### 3.2 新在哪
 
