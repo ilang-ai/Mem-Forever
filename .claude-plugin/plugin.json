@@ -1,6 +1,6 @@
 {
   "name": "mem-forever",
-  "version": "3.1.0",
+  "version": "3.3.2",
   "description": "Every AI tool forgets you. This one doesn't. Ever. Your Git repo becomes a portable agent brain: profile, one file per memory, a hand-off note that says where you stopped, a ledger of the keys that opens every door the brain can enter, encoded at rest and opened on a machine after the owner's nod. Survives every session, every tool, every migration.",
   "author": {
     "name": "iLang Protocol",
