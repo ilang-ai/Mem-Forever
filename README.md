@@ -10,6 +10,8 @@ language:
   - de
   - pt
   - ru
+  - ar
+  - hi
 tags:
   - i-lang
   - ai-memory
@@ -46,7 +48,7 @@ pretty_name: Mem-Forever
 
 **[Landing Page](https://ilang-ai.github.io/Mem-Forever/)** · **[Use This Template (Private Repo)](https://github.com/new?template_name=Mem-Forever&template_owner=ilang-ai)** · **[Architecture (§4.7)](#47-why-it-holds)** · **[Benchmarks (§5)](#5-measured)**
 
-**English** | [中文](docs/README.zh.md) | [日本語](docs/README.ja.md) | [한국어](docs/README.ko.md) | [Español](docs/README.es.md) | [Français](docs/README.fr.md) | [Deutsch](docs/README.de.md) | [Português](docs/README.pt.md) | [Русский](docs/README.ru.md)
+**English** | [中文](docs/README.zh.md) | [日本語](docs/README.ja.md) | [한국어](docs/README.ko.md) | [Español](docs/README.es.md) | [Français](docs/README.fr.md) | [Deutsch](docs/README.de.md) | [Português](docs/README.pt.md) | [Русский](docs/README.ru.md) | [العربية](docs/README.ar.md) | [हिन्दी](docs/README.hi.md)
 
 </div>
 

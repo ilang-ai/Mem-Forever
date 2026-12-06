@@ -20,7 +20,7 @@
 
 **[落地页](https://ilang-ai.github.io/Mem-Forever/)** · **[一键以此模板创建私有脑库](https://github.com/new?template_name=Mem-Forever&template_owner=ilang-ai)** · **[数学与安全证明 (§4.7)](#47-为什么站得住)** · **[十家分词器实测 (§5)](#5-实测)**
 
-[English](../README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md)
+[English](../README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md)
 
 </div>
 
