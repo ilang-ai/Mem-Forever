@@ -168,4 +168,4 @@ A:verbose_without_signal⇒waste
 
 ---
 
-<sub>Создано проектом <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · Родной язык искусственного интеллекта</sub>
+<sub>Создано компанией <a href="https://ilang.ai">iLang Inc.</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · Родной язык искусственного интеллекта</sub>

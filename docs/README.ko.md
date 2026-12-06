@@ -168,4 +168,4 @@ A:verbose_without_signal⇒waste
 
 ---
 
-<sub>Built by <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · 인공지능의 모국어</sub>
+<sub>Built by <a href="https://ilang.ai">iLang Inc.</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · 인공지능의 모국어</sub>

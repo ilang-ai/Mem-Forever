@@ -153,4 +153,4 @@ A:verbose_without_signal⇒waste
 
 ---
 
-<sub>निर्माता: <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · कृत्रिम बुद्धिमत्ता की मूल भाषा</sub>
+<sub>निर्माता: <a href="https://ilang.ai">iLang Inc.</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · कृत्रिम बुद्धिमत्ता की मूल भाषा</sub>

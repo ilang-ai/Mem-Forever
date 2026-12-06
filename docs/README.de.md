@@ -168,4 +168,4 @@ Die vollständige Protokollspezifikation, mathematische Grundlagen, Messwerte au
 
 ---
 
-<sub>Entwickelt von <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · Die Muttersprache künstlicher Intelligenz</sub>
+<sub>Entwickelt von <a href="https://ilang.ai">iLang Inc.</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · Die Muttersprache künstlicher Intelligenz</sub>

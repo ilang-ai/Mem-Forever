@@ -168,4 +168,4 @@ Pour la spécification intégrale du protocole, les preuves mathématiques, les 
 
 ---
 
-<sub>Conçu par <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · Le langage natif de l'intelligence artificielle</sub>
+<sub>Conçu par <a href="https://ilang.ai">iLang Inc.</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · Le langage natif de l'intelligence artificielle</sub>

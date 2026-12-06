@@ -150,6 +150,6 @@ A:verbose_without_signal⇒waste
 
 ---
 
-<sub>طُوِّر بواسطة <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · اللغة الأصلية للذكاء الاصطناعي</sub>
+<sub>طُوِّر بواسطة <a href="https://ilang.ai">iLang Inc.</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · اللغة الأصلية للذكاء الاصطناعي</sub>
 
 </div>

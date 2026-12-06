@@ -168,4 +168,4 @@ Para a especificação completa do protocolo, provas matemáticas, medições em
 
 ---
 
-<sub>Construído por <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · A linguagem nativa da inteligência artificial</sub>
+<sub>Construído por <a href="https://ilang.ai">iLang Inc.</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · A linguagem nativa da inteligência artificial</sub>

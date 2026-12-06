@@ -362,7 +362,7 @@ MIT
 
 ---
 
-<sub>由 <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) 构建 · 人工智能的母语</sub>
+<sub>由 <a href="https://ilang.ai">iLang Inc.</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) 构建 · 人工智能的母语</sub>
 
 ---
 

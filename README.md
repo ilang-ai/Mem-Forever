@@ -441,4 +441,4 @@ MIT
 
 ---
 
-<sub>Built by <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · The native language of artificial intelligence</sub>
+<sub>Built by <a href="https://ilang.ai">iLang Inc.</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · The native language of artificial intelligence</sub>
