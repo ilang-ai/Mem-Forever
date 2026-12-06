@@ -1,23 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Mem-Forever: memory that outlives the session. A ruler of sessions with the current one marked in gold.">
-  <rect width="1200" height="320" fill="#1a1b1d"/>
-  <g transform="translate(48 44)">
-    <rect width="40" height="40" rx="8" fill="#0b0f1a"/>
-    <path d="M11.25 10.6H8.1v18.8h3.15M28.75 10.6h3.15v18.8h-3.15" fill="none" stroke="#d4a858" stroke-width="1.75" stroke-linecap="square"/>
-    <rect x="18.5" y="11.9" width="3" height="2.9" fill="#d4a858"/>
-    <rect x="18.75" y="17.2" width="2.5" height="10" fill="#d4a858"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Mem-Forever: Remember everything. Zero context bloat. Never locked out.">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f1a"/>
+      <stop offset="55%" stop-color="#111624"/>
+      <stop offset="100%" stop-color="#171d2e"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c89b46"/>
+      <stop offset="50%" stop-color="#f0c978"/>
+      <stop offset="100%" stop-color="#d4a858"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" fill="url(#bgDark)"/>
+  <rect x="1" y="1" width="1278" height="358" rx="14" fill="none" stroke="rgba(212,168,88,0.28)" stroke-width="2"/>
+
+  <!-- Subtle architectural grid lines -->
+  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <line x1="700" y1="0" x2="700" y2="296"/>
+    <line x1="0" y1="296" x2="1280" y2="296"/>
   </g>
-  <text x="104" y="74" font-family="Bahnschrift, 'Segoe UI', 'SF Pro Text', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="22" font-weight="600" fill="#ececec">iLang</text>
-  <text x="48" y="158" font-family="Bahnschrift, 'Segoe UI', 'SF Pro Text', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="68" font-weight="600" letter-spacing="-1.2" fill="#ececec">Mem-Forever</text>
-  <text x="48" y="214" font-family="Bahnschrift, 'Segoe UI', 'SF Pro Text', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="42" font-weight="600" letter-spacing="-0.6" fill="#e0b96a">memory that outlives the session.</text>
-  <g stroke="rgba(236,236,236,0.26)" stroke-width="1">
-    <line x1="48" y1="270" x2="1152" y2="270"/>
-    <line x1="150" y1="260" x2="150" y2="281"/>
-    <line x1="1050" y1="260" x2="1050" y2="281"/>
+
+  <!-- Left column: Brand + Core Promise -->
+  <g transform="translate(52, 42)">
+    <rect width="42" height="42" rx="9" fill="#131929" stroke="#d4a858" stroke-width="1.6"/>
+    <path d="M12 11.2H8.8v19.6H12M30 11.2h3.2v19.6H30" fill="none" stroke="#e0b96a" stroke-width="1.8" stroke-linecap="square"/>
+    <rect x="19.6" y="12.4" width="3" height="3" fill="#e0b96a"/>
+    <rect x="19.8" y="18" width="2.6" height="10.6" fill="#e0b96a"/>
+    <text x="56" y="28" font-family="'Segoe UI', 'SF Pro Display', system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="1.8" fill="#d4a858">ILANG PROTOCOL · V5.0 MEMORY LAYER</text>
   </g>
-  <line x1="600" y1="256" x2="600" y2="285" stroke="#e0b96a" stroke-width="2"/>
-  <g font-family="Bahnschrift, 'Segoe UI', 'SF Pro Text', 'Noto Sans', 'DejaVu Sans', sans-serif" font-size="14" fill="#9a9da3">
-    <text x="150" y="304" text-anchor="middle">session 1, closed</text>
-    <text x="600" y="304" text-anchor="middle" fill="#e0b96a">session 2, here</text>
-    <text x="1050" y="304" text-anchor="middle">session 3, next</text>
+
+  <text x="52" y="152" font-family="'Segoe UI', 'SF Pro Display', system-ui, sans-serif" font-size="66" font-weight="700" letter-spacing="-1.5" fill="#f5f6f8">Mem-Forever</text>
+  <text x="52" y="200" font-family="'Segoe UI', 'SF Pro Text', system-ui, sans-serif" font-size="25" font-weight="600" fill="url(#goldAccent)">Remember everything. Zero context rot.</text>
+  <text x="52" y="234" font-family="'Segoe UI', 'SF Pro Text', system-ui, sans-serif" font-size="25" font-weight="600" fill="#e2e6ee">Effortless security. Owner never locked out.</text>
+  <text x="52" y="268" font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace" font-size="13.5" fill="#8f98ab">Claude Code · Codex · Antigravity · Cursor · Gemini CLI · Copilot · Hermes</text>
+
+  <!-- Right column: 4 Proprietary Algorithmic Pillars -->
+  <g transform="translate(732, 34)">
+    <rect width="504" height="242" rx="12" fill="rgba(11,15,26,0.72)" stroke="rgba(212,168,88,0.34)" stroke-width="1.2"/>
+    <g font-family="ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace">
+      <!-- Row 1 -->
+      <text x="22" y="42" font-size="13" font-weight="700" fill="#e0b96a">01  GENERATIVE DERIVATION</text>
+      <text x="276" y="42" font-size="12.5" fill="#cbd2df">K -&gt; T -&gt; C + ::EXCLUDE</text>
+      <text x="22" y="61" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#8f98ab">Stores minimal rules, doors &amp; milestones; survives every swap</text>
+      <line x1="22" y1="74" x2="482" y2="74" stroke="rgba(255,255,255,0.07)"/>
+
+      <!-- Row 2 -->
+      <text x="22" y="98" font-size="13" font-weight="700" fill="#e0b96a">02  ZERO CONTEXT BLOAT</text>
+      <text x="276" y="98" font-size="12.5" fill="#cbd2df">~400 tok · M ∩ live(S) = ∅</text>
+      <text x="22" y="117" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#8f98ab">Never duplicates HEAD; lazy on-demand load keeps IQ sharp</text>
+      <line x1="22" y1="130" x2="482" y2="130" stroke="rgba(255,255,255,0.07)"/>
+
+      <!-- Row 3 -->
+      <text x="22" y="154" font-size="13" font-weight="700" fill="#e0b96a">03  ZERO-STRESS SECURITY</text>
+      <text x="276" y="154" font-size="12.5" fill="#cbd2df">enc1 + local git grant</text>
+      <text x="22" y="173" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#8f98ab">3-state keys, out-of-repo machine grants &amp; provenance gates</text>
+      <line x1="22" y1="186" x2="482" y2="186" stroke="rgba(255,255,255,0.07)"/>
+
+      <!-- Row 4 -->
+      <text x="22" y="210" font-size="13" font-weight="700" fill="#f0c978">04  NEVER LOCKED OUT</text>
+      <text x="276" y="210" font-size="12.5" fill="#f5f6f8">brain.py ledger decode</text>
+      <text x="22" y="229" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#b9c2d4">Gates bind the AI, never the owner; 1-repo stdlib recovery</text>
+    </g>
+  </g>
+
+  <!-- Bottom continuity timeline -->
+  <g stroke="rgba(236,236,236,0.22)" stroke-width="1">
+    <line x1="52" y1="316" x2="1228" y2="316"/>
+    <line x1="180" y1="308" x2="180" y2="324"/>
+    <line x1="1100" y1="308" x2="1100" y2="324"/>
+  </g>
+  <line x1="640" y1="304" x2="640" y2="328" stroke="#e0b96a" stroke-width="2.5"/>
+  <g font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12.5" fill="#8f98ab">
+    <text x="180" y="344" text-anchor="middle">session 1 · closed</text>
+    <text x="640" y="344" text-anchor="middle" fill="#e0b96a" font-weight="700">session N · active (~400 tok entry)</text>
+    <text x="1100" y="344" text-anchor="middle">session N+1 · any model, any machine</text>
   </g>
 </svg>

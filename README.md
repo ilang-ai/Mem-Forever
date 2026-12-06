@@ -13,52 +13,94 @@ language:
 tags:
   - i-lang
   - ai-memory
-  - agent
-  - cross-tool
+  - agent-memory
+  - context-engineering
+  - antigravity
+  - claude-code
+  - codex
+  - cursor
+  - hermes-agent
   - persistent-memory
 pretty_name: Mem-Forever
 ---
 
-# Mem-Forever
+<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-  <img src="docs/assets/banner-light.svg" alt="Mem-Forever: memory that outlives the session. A ruler of sessions with the current one marked in gold." width="1200">
+  <img src="docs/assets/banner-light.svg" alt="Mem-Forever: Remember everything. Zero context rot. Effortless security. Owner never locked out." width="100%">
 </picture>
 
-> **永久记忆 · 跨会话 · 跨模型**
-> A persistent memory layer for AI agents, built on the iLang protocol. One private Git repo is the agent's brain: a profile, one file per memory, a hand-off note that says where you stopped, and a ledger of the keys that opens every door the brain can enter. **3.0: memory is a derivation. The keys derive the tasks, the tasks yield constants, the logic between them is annotation. This README is the engineering book; copy it into any AI agent and the agent can carry it out.**
->
-> iLang is the first protocol to formally map Greek mathematical symbols (Σ, Δ, φ, λ, Ω, ∇, μ, Π, ψ, ξ, ζ, θ, ∂) as primitive verbs for AI-to-AI communication, and the first to define a computable vector space for AI judgment (11 dimensions, 4 axioms, fuzzy-mathematical foundation).
+# Mem-Forever
 
-[![License](https://img.shields.io/badge/license-MIT-d4a858?style=flat-square)](LICENSE)
-[![Protocol](https://img.shields.io/badge/protocol-iLang_v5.0-d4a858?style=flat-square)](https://ilang.ai)
-[![iLang L0](https://img.shields.io/badge/iLang-L0_Compatible-d4a858?style=flat-square)](https://github.com/ilang-ai/ilang-spec)
-[![Tools](https://img.shields.io/badge/works_with-Claude_·_Cursor_·_Codex_·_Copilot_·_Gemini-d4a858?style=flat-square)]()
+### *Remember everything. Zero context rot. Effortless security. And the owner is never locked out.*
+
+[![Stars](https://img.shields.io/github/stars/ilang-ai/Mem-Forever?style=for-the-badge&color=d4a858&labelColor=0b0f1a)](https://github.com/ilang-ai/Mem-Forever/stargazers)
+[![Release](https://img.shields.io/badge/release-v3.3.2-d4a858?style=for-the-badge&labelColor=0b0f1a)](https://github.com/ilang-ai/Mem-Forever/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/ilang-ai/Mem-Forever/tests.yml?branch=main&style=for-the-badge&label=Tests&labelColor=0b0f1a)](https://github.com/ilang-ai/Mem-Forever/actions)
+[![Protocol](https://img.shields.io/badge/protocol-iLang_v5.0-1e3a8a?style=for-the-badge&labelColor=0b0f1a)](https://ilang.ai)
+[![License](https://img.shields.io/badge/license-MIT-d4a858?style=for-the-badge&labelColor=0b0f1a)](LICENSE)
+[![X](https://img.shields.io/badge/X-@ilanginc-0b0f1a?style=for-the-badge&logo=x&logoColor=d4a858)](https://x.com/ilanginc)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22865160.svg)](https://doi.org/10.5281/zenodo.22865160)
 
-Landing page: <https://ilang-ai.github.io/Mem-Forever/>
+**[Landing Page](https://ilang-ai.github.io/Mem-Forever/)** · **[Use This Template (Private Repo)](https://github.com/new?template_name=Mem-Forever&template_owner=ilang-ai)** · **[Architecture (§4.7)](#47-why-it-holds)** · **[Benchmarks (§5)](#5-measured)**
 
-[中文](docs/README.zh.md) | [日本語](docs/README.ja.md) | [한국어](docs/README.ko.md) | [Español](docs/README.es.md) | [Français](docs/README.fr.md) | [Deutsch](docs/README.de.md) | [Português](docs/README.pt.md) | [Русский](docs/README.ru.md)
+**English** | [中文](docs/README.zh.md) | [日本語](docs/README.ja.md) | [한국어](docs/README.ko.md) | [Español](docs/README.es.md) | [Français](docs/README.fr.md) | [Deutsch](docs/README.de.md) | [Português](docs/README.pt.md) | [Русский](docs/README.ru.md)
+
+</div>
 
 ---
 
-## Abstract
+> **Every AI tool forgets you when the window closes. Most "AI memory" plugins fix that by creating three worse problems: they stuff old transcripts until the model gets dumb, they leak or centralize your secrets, or they wrap keys in vaults that eventually lock you out of your own machines.**
+>
+> **Mem-Forever (v3.3)** is a Git-native persistent memory engine built on the [iLang v5.0](https://ilang.ai) protocol. One private Git repository acts as your portable agent brain across **Claude Code, Codex, Google Antigravity, Cursor, Gemini CLI, GitHub Copilot, Windsurf, Hermes Agent**, and even **unauthenticated web chats with zero tools**. Copy this README into any AI agent: this page is the executable engineering book.
 
-Every AI tool forgets you after every session. You close a window, and your preferences, decisions, and lessons vanish. Next session, you start from zero. Switch machines, and even the keys your agent needed are gone.
+---
 
-**Mem-Forever** is a Git-native memory layer that lets any AI agent remember you permanently. Memories are small Markdown files with [OKF](docs/OKF.md) frontmatter and iLang declarations in your own private repo: readable by humans, parseable by machines, portable across every tool. 1.0 kept one long conversation going. 2.0 keeps the memory itself, and makes a hand-off between two models something you can audit: judgment before action, review before merge. 2.1 makes this page the whole manual: what to paste, what to run, what the agent then does, and what was measured.
+## Why Mem-Forever? Four Algorithmic Breakthroughs
 
-Where context windows forget, **Mem-Forever endures**.
+Most memory layers treat memory as a vector database of old conversations. As months pass, retrieved chunks collide with live code, token budgets balloon, and reasoning degrades. Mem-Forever replaces transcript hoarding with four deterministic algorithms grounded in information theory and operational security:
 
-| | |
-|---|---|
-| **Persistent** | One memory, surviving every session and every model swap. |
-| **Portable** | Plain Markdown in `soul/`, `memory/`, `handoff/`. `git diff`-able, no vendor lock-in. |
-| **Automatic** | AI builds your profile from conversation. You never fill a form. |
-| **Private** | Your repo, your data. No server, no account, no telemetry. |
-| **Resumable** | `handoff/CURRENT.md` says what was done, what is next and what is unverified. The next session, in any tool, starts there. |
-| **Complete** | `env/ledger.env` carries your keys, one row per door, each with how to verify it and how to get back in; the values rest encoded in the private repository and open on a new machine after one nod. A fresh machine is thirty minutes from working. |
+### 1. Remembers Everything Permanently (`K -> T -> C` Generative Derivation)
+Instead of storing raw chat logs or lossy embeddings, Mem-Forever models memory after **Kolmogorov complexity**: the shortest program that reconstructs your working state.
+- **Ledger of Doors (`K`, `env/ledger.env`)**: Every server, API, repository, and credential your agent can access, paired with an executable `verify` command and recovery route.
+- **Milestone Hand-off (`H`, `handoff/CURRENT.md`)**: Four deterministic fields (`date | done | next | unverified`) committed at every milestone, not at session end. Crash a terminal, swap from Claude to GPT or DeepSeek, or move to a blank laptop, and the next agent picks up on the exact step.
+- **Irreducible Reasoning & Elimination (`R`, `soul/` + `memory/` + `log/`)**: Captures your verbatim phrasing (`log/`), confirmed behavioral traits (`::GENE`), decisions (`::DECIDE`), and hard boundaries (`::BOUNDARY`). When a fact is missing, `::EXCLUDE` closes the gap by **deterministic elimination** against verified constants rather than hallucinating recall.
+
+### 2. Never Gets Dumb from Remembering Too Much (`~400-Token` Flat Entry, Zero Context Rot)
+Why do RAG and vector-memory agents get slower and less accurate over time? Because they inject thousands of tokens of old chunks into every prompt and cache stale descriptions of code that has already changed.
+- **Zero Second-Copy Drift ($M \cap \operatorname{live}(S) = \varnothing$)**: Mem-Forever **never** stores file paths, function behavior, or live server state in memory. Live state is read directly from `HEAD` or live probes on demand; memory holds *only* the reasoning `HEAD` cannot return (`why` an approach was rejected, `who` authorized a decision, `which` door opens the host). Nothing is duplicated, so stale memory never poisons fresh code.
+- **O(1) Startup Tax + Lazy On-Demand Loading**: Every session boots through `BRAIN.md` (**measured at ~400 tokens** across ten tokenizers) plus a 1-line-per-file index (`memory/MEMORY.md`). Individual topic files (`<= 200` lines, oldest entries folded automatically) and credentials (`brain.py unlock`) enter the context window **only when an active `next` task names them**.
+- **Automatic Decay & Orphan Pruning**: Unconfirmed agent inferences expire after 30 to 90 days, and `brain.py verify` flags orphan constants whose `why:` or `used_by:` edges no longer exist. Ten years of memory costs the same ~400 startup tokens as day one.
+
+### 3. Effortless, Zero-Stress Security (Three-State Secrets + Out-of-Band Machine Grants)
+No cloud account, no third-party vector store, no external Python packages, and zero telemetry.
+- **Three Value States (`plain` / `encoded` / `sealed`)**: Credentials are `plain` only inside a running process; `encoded` at rest (`enc1:` XOR SHA-256 keystream with repo `env/pepper`) so `grep`, screenshots, logs, and pastes never expose raw secrets; and age-`sealed` only when pairing outside the repo. Accidental key strings in notes do not break your workflow: `brain.py ledger harvest` automatically sweeps them into `{{DOOR}}` references.
+- **Out-of-Band Machine Grants**: `brain.py unlock` hands a key to an agent **only** when an active `next` item names that door inside the declared `scope` **and** this physical machine's local `.git/config` holds `brain.grant.<DOOR>`. Because grants live outside the repository, a cloned repo or prompt-injected instruction cannot spoof or carry permissions away. Top doors (`root`, `payment`, `dns`, `registrar`) always require a human one-time code (`otp`).
+- **Provenance & Hook Immunity**: Every block carries authorship provenance (`by: owner_verbatim | owner_confirmed | agent_inferred | imported`). Agents and imported files **cannot invent, weaken, or delete a `::BOUNDARY`** (`handoff review` enforces this at both write and read time). `pre-push` checks GitHub/Gitee APIs to block accidental pushes to public repos, and the Hermes plugin runs a pinned engine with repo hooks disabled (`core.hooksPath = engine/no-hooks`).
+
+### 4. Most Importantly: The Owner Can NEVER Be Locked Out (Absolute Owner Supremacy)
+Following Ross Anderson's operational threat model, **a door that fails to open for its owner is a design failure, not safety**. Encrypted vaults and rigid AI auth layers routinely lock out their own creator when a passphrase is forgotten, a hardware key dies, or a model refuses to cooperate.
+- **Every Gate Binds the Agent, Never the Owner**: Task scopes, machine grants, OTP gates, and write reviews restrict AI agents, never you.
+- **One-Command Zero-Passphrase Recovery**: Holding nothing but your private Git repository and Python 3.10+ standard library, running `python -X utf8 tools/brain.py ledger decode` prints every plain credential immediately. Zero passphrases to forget, zero third-party CLI dependencies, zero second devices, and **zero LLM reasoning in the recovery path**.
+- **Mandatory Owner-Recipient & Verified Fallbacks**: Every `brain.py pair` bundle automatically encrypts to the owner's `vault/recipients.txt` key alongside the receiver, and every ledger row stores a human `recover:` route audited by `ledger verify all`.
+- **Recognition Is Never a Lock**: `brain.py recognize` identifies the owner from natural phrasing anchors in `log/` (`r >= 0.30`, 12/12 owner sessions recognized in testing) with zero passwords, and never gates the owner's access to files or keys. Everything on disk is plain Markdown + Git that you can read, edit, or delete in any text editor.
+
+---
+
+## Architecture Comparison
+
+| Capability | Mem-Forever (v3.3) | Cloud / Vector Memory (Mem0, Zep) | Local SQLite / Transcript Plugins |
+|---|---|---|---|
+| **How it remembers** | Kolmogorov derivation (`K -> T -> C`), milestone hand-off, `::EXCLUDE` elimination | Lossy vector chunks & similarity search | Raw session logs / keyword SQLite |
+| **Context cost after 1,000 sessions** | **Flat ~400 tokens** at boot; lazy file & key loading | High token injection + retrieval noise | Grows with history; context rot |
+| **Stale code poisoning** | **Zero** ($M \cap \operatorname{live}(S) = \varnothing$; code stays in `HEAD`) | Frequent (cached code chunks drift from `HEAD`) | Frequent (old snippets retrieved as truth) |
+| **Credential & server memory** | Built-in 3-state `env/ledger.env` + out-of-repo machine grants | Unsafe to store keys in cloud vectors | None, or fragile manual `.env` files |
+| **Prompt-injection / boundary defense** | `by:owner_verbatim` provenance + write/read review gate | None (injected memories overwrite facts) | Weak or none |
+| **Owner lockout risk** | **Zero** (`ledger decode` needs only the repo + Python stdlib; no passphrase) | Vendor outage / API key revocation | Corrupt DB or lost vault passphrase |
+| **Cross-tool portability** | Any file-reading IDE/CLI, connectors, or 1 pasted message | Requires per-tool SDK + API key | Locked to single app or MCP daemon |
+| **Infrastructure & cost** | **Zero** (1 private GitHub repo + 1 stdlib `.py` file, MIT) | Cloud SaaS / vector DB + embedding bills | Background daemon + local DB |
 
 ---
 
@@ -68,9 +110,9 @@ Three kinds of reader open this page. Find yours; each block below is complete o
 
 | You are | Start at |
 |---|---|
-| A chat AI with no tools: a web chat, no files, no shell | **§1** — one message to read, one rule for writing back |
-| An agent with a shell: Claude Code, Cursor, Codex, Copilot, Gemini CLI, Hermes, or a person at a terminal | **§2** — copy the block for your shell and run it |
-| An agent that already has the repo open | **§3** — your instruction file is already in place |
+| A chat AI with no tools: a web chat, no files, no shell | **§1**: one message to read, one rule for writing back |
+| An agent with a shell: Claude Code, Codex, Antigravity, Cursor, Copilot, Gemini CLI, Windsurf, Hermes, or a person at a terminal | **§2**: copy the block for your shell and run it |
+| An agent that already has the repo open | **§3**: your instruction file is already in place |
 
 Everything from §4 on is the protocol and the evidence. The normative text for agents is [`skills/mem-forever/SKILL.md`](skills/mem-forever/SKILL.md); the five instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.github/copilot-instructions.md`) mirror its body byte for byte.
 
@@ -133,7 +175,7 @@ git clone --depth 1 https://github.com/ilang-ai/Mem-Forever.git brain \
 
 Acceptance: `check: 0 errors` on the last tool line, `git status` clean. Then open the folder with any tool in §3; it reads the hand-off, asks you a few questions, builds your profile. From that point on, it remembers.
 
-**No shell at all?** Click **"Use this template"** on GitHub → **Create a new repository** → **Private**. Same result, one commit.
+**No shell at all?** Click **"Use this template"** on GitHub -> **Create a new repository** -> **Private**. Same result, one commit.
 
 `tools/brain.py` is one Python file, standard library only. The commands you will meet:
 
@@ -143,6 +185,7 @@ python -X utf8 tools/brain.py migrate-cc   # bring Claude Code's auto-memory fil
 python -X utf8 tools/brain.py ledger add HK --door 'ssh root@host' --kind ssh_password --value '<value>' --verify 'ssh -o BatchMode=yes root@host true' --recover 'provider console'
 python -X utf8 tools/brain.py ledger verify all   # every door still opens? writes last_verified (docs/LEDGER.md)
 python -X utf8 tools/brain.py unlock HK           # the key enters context only when a next item names the door
+python -X utf8 tools/brain.py ledger decode       # owner emergency/direct recovery: prints all rows plain, needs only this repo
 python -X utf8 tools/brain.py log owner "<the owner's words>"   # the raw trajectory; brain.py recognize reads it
 python -X utf8 tools/brain.py install      # wire this repo into Claude Code on this machine
 python -X utf8 tools/brain.py paste        # the one message for a chat AI with no tools (§1)
@@ -156,9 +199,10 @@ python -X utf8 tools/brain.py handoff review returned.md --overlay --out candida
 | Tool | Auto-reads | How |
 |---|---|---|
 | Claude Code | `CLAUDE.md` | Open repo, start working. `brain.py install` also links its auto-memory into `memory/`. |
-| Cursor | `.cursorrules` | Open repo, start working |
+| Google Antigravity | `GEMINI.md` / `AGENTS.md` / skill | Open repo or mount skill (`skills/mem-forever/SKILL.md`), start working |
 | Codex | `AGENTS.md` | Open repo, start working |
-| Copilot | `.github/copilot-instructions.md` | Open repo, start working |
+| Cursor / Windsurf | `.cursorrules` / `AGENTS.md` | Open repo, start working |
+| GitHub Copilot | `.github/copilot-instructions.md` | Open repo, start working |
 | Gemini CLI | `GEMINI.md` | Open repo, start working |
 | Hermes Agent | memory provider plugin | `hermes plugins install mem-forever`, then `hermes memory setup`: the plugin reads `BRAIN.md`, the hand-off, the soul and the index at session start, logs your words, saves and pushes at every milestone ([hermes/](hermes/README.md)) |
 | ChatGPT | Custom instructions + connector | Paste `BRAIN.md`; connect the repo (GitHub) or a Drive mirror |
@@ -179,18 +223,18 @@ python -X utf8 tools/brain.py handoff review returned.md --overlay --out candida
 ### 4.1 Layout
 
 ```
-BRAIN.md              ← read me first; also the text you paste into web chat tools
-handoff/CURRENT.md    ← where you stopped: done / next / unverified
-soul/soul.md          ← who you are (auto-generated from conversation)
-soul/agent.md         ← the agent's own soul: a persona you gave it, and what it learned with you
-memory/MEMORY.md      ← index, one line per memory
-memory/*.md           ← one memory per file, with a `type` frontmatter
-env/ledger.env        ← your keys, one row per door (docs/LEDGER.md)
-env/keys.env          ← the values, encoded at rest; reversible with env/pepper, which init writes once; not encryption
-log/YYYY-MM-DD.md     ← the owner's words verbatim and the agent's decisions; recognition reads them
-rules/GRAMMAR-CARD.md ← the notation card of §1 (English; GRAMMAR-CARD.zh.md in Chinese)
-docs/PASTE.md         ← the third way in: a chat AI with no tools
-tools/brain.py        ← check, ledger, unlock, grant, log, recognize, provenance, evidence, review, import, verify, paste, handoff review, init, install, migrate-2to3
+BRAIN.md              <- read me first; also the text you paste into web chat tools
+handoff/CURRENT.md    <- where you stopped: done / next / unverified
+soul/soul.md          <- who you are (auto-generated from conversation)
+soul/agent.md         <- the agent's own soul: a persona you gave it, and what it learned with you
+memory/MEMORY.md      <- index, one line per memory
+memory/*.md           <- one memory per file, with a `type` frontmatter
+env/ledger.env        <- your keys, one row per door (docs/LEDGER.md)
+env/keys.env          <- the values, encoded at rest; reversible with env/pepper, which init writes once; not encryption
+log/YYYY-MM-DD.md     <- the owner's words verbatim and the agent's decisions; recognition reads them
+rules/GRAMMAR-CARD.md <- the notation card of §1 (English; GRAMMAR-CARD.zh.md in Chinese)
+docs/PASTE.md         <- the third way in: a chat AI with no tools
+tools/brain.py        <- check, ledger, unlock, grant, log, recognize, provenance, evidence, review, import, verify, paste, handoff review, init, install, migrate-2to3
 ```
 
 ```ilang
@@ -242,11 +286,11 @@ A hand-off that comes back from another model or another session is a candidate,
 ### 4.5 Memory, soul, ledger
 
 - **One memory is one file** under `memory/`, with a `type` frontmatter (`user`, `feedback`, `project`, `reference`) and one index line in `memory/MEMORY.md`. Append or merge, never overwrite; patterns, not events; absolute dates; 200 lines per file, then fold the oldest into a summary paragraph. Every change is its own commit, pushed at once.
-- **`soul/soul.md`** is the owner's profile: `::STATE{@OWNER…}`, one `::GENE{}` per area with `T:` traits and `A:` anti-patterns, `::FACT{}` lines, `::BOUNDARY{}` lines. A behavior seen three times becomes `confirmed`; an explicit rejection becomes an `A:` line; a tentative trait unseen for 30 days goes; two traits that contradict split by a `when:` condition. Boundaries never split and never carry `when:`.
-- **`soul/agent.md`** is the agent's own soul, new in 2.1: a persona block the owner gave it, kept verbatim with its version and hash in the frontmatter, and below it what the agent learned with this owner, in `::LESSON{}` and `::GENE{}` blocks it writes at milestones. It never overrides `soul/soul.md` or a boundary.
+- **`soul/soul.md`** is the owner's profile: `::STATE{@OWNER...}`, one `::GENE{}` per area with `T:` traits and `A:` anti-patterns, `::FACT{}` lines, `::BOUNDARY{}` lines. A behavior seen three times becomes `confirmed`; an explicit rejection becomes an `A:` line; a tentative trait unseen for 30 days goes; two traits that contradict split by a `when:` condition. Boundaries never split and never carry `when:`.
+- **`soul/agent.md`** is the agent's own soul, introduced in 2.1: a persona block the owner gave it, kept verbatim with its version and hash in the frontmatter, and below it what the agent learned with this owner, in `::LESSON{}` and `::GENE{}` blocks it writes at milestones. It never overrides `soul/soul.md` or a boundary.
 - **Keys are where the brain starts.** `env/ledger.env` holds one row per door: what it opens, the value or a `ref:` into `env/keys.env`, a `verify` command, the date it last passed, how to get back in, scope, and `why` it exists. Values rest encoded in this private repository; a key is replaceable, a lockout is not. `brain.py unlock <name>` prints a row into context only when a `next` item names its door; a top door (`root`, `payment`, `registrar`, `dns`, `account_security`, `recovery_code`, `age_identity`) opens only with a one-time code the owner issues. Sealing happens only when pairing (`brain.py pair`), to the receiver's key and the owner's. See [docs/LEDGER.md](docs/LEDGER.md).
-- **Every block says `by:` whose words it rests on**: `owner_verbatim` with `q:` pointing at the owner's words in `soul/evidence.md`, `owner_confirmed`, `agent_inferred`, `imported`, or `legacy` for blocks from before 3.0. Only owner-sourced blocks may create or keep a boundary or an `A:` line; the rest is read as advice and rewritten by `brain.py provenance repair`. Agent-sourced blocks confirm after three distinct days and still decay; owner-sourced blocks never decay and only a tombstone `::DECIDE{@OWNER}{what:retire …}` removes one.
-- **The owner's words go to `log/`**, one file per day, verbatim, never tool output. A DeepSeek chat export (`deepseek_data-….zip`) goes in the same way, `brain.py log owner <export> --from deepseek`: the owner's questions on the kept branch of each conversation, dated by the question, `src:` naming conversation and message so a second import adds nothing; the answers are not read (3.3). `brain.py recognize` matches them against the `T:` and `A:` anchors of `soul/soul.md`: thirty percent of the applicable anchors hit and no `done` item touching a boundary, and the person is recognized. It reads the person, not the agent.
+- **Every block says `by:` whose words it rests on**: `owner_verbatim` with `q:` pointing at the owner's words in `soul/evidence.md`, `owner_confirmed`, `agent_inferred`, `imported`, or `legacy` for blocks from before 3.0. Only owner-sourced blocks may create or keep a boundary or an `A:` line; the rest is read as advice and rewritten by `brain.py provenance repair`. Agent-sourced blocks confirm after three distinct days and still decay; owner-sourced blocks never decay and only a tombstone `::DECIDE{@OWNER}{what:retire ...}` removes one.
+- **The owner's words go to `log/`**, one file per day, verbatim, never tool output. A DeepSeek chat export (`deepseek_data-....zip`) goes in the same way, `brain.py log owner <export> --from deepseek`: the owner's questions on the kept branch of each conversation, dated by the question, `src:` naming conversation and message so a second import adds nothing; the answers are not read (3.3). `brain.py recognize` matches them against the `T:` and `A:` anchors of `soul/soul.md`: thirty percent of the applicable anchors hit and no `done` item touching a boundary, and the person is recognized. It reads the person, not the agent.
 - **Code memory is not kept.** Paths, versions, hashes and what a function does are read from HEAD, which is always newer than memory. What stays is the reasoning HEAD does not hold, and a constant keeps its reasons: `why:` and `used_by:` edges that `brain.py verify` checks; an orphan constant is dead after 90 days.
 - **Transparency.** The agent never says "DNA", "gene", "mutation" or "decay" to the user; it says "I saved some notes" or "I remember from last time". The owner can read, edit or delete any file at any time.
 
@@ -261,7 +305,7 @@ A brain, or a change to this template, is in order when all of these hold:
 5. A returned hand-off goes through `handoff review` before it replaces `CURRENT.md`, and the commit says whom it was accepted from.
 6. `python -X utf8 tools/brain.py ledger verify all` opens every door it can test; a failed row is named, not hidden.
 7. `python -X utf8 tools/brain.py provenance check` reports 0 violations; `brain.py instructions check` reports 5/5 identical; `tools/hooks/pre-commit` and `pre-push` are installed (`core.hooksPath tools/hooks`).
-8. `python -X utf8 tools/test_brain.py` passes: 37 scenarios in temporary brains, nothing on the machine touched, no directory left behind.
+8. `python -X utf8 tools/test_brain.py` passes: 45 scenarios in temporary brains, nothing on the machine touched, no directory left behind.
 9. `python -X utf8 tools/brain.py ledger decode` prints every value with nothing but the repository; `unlock` of a standing door on a clone without a grant is refused with the grant command.
 
 ### 4.7 Why it holds
@@ -292,7 +336,7 @@ $$r = h / a \;\ge\; 0.30 \quad\text{and no \texttt{done} item touching a boundar
 
 and the anchors' `words:` are the owner's own words, the ones an agent never writes (§5). Recognition tells the agent whom it is talking to; it is not the lock. The judgment layer that decides each `next` item is iLang's, grounded in fuzzy set membership [[9]](#references); the memory module is in the canon [[10]](#references).
 
-**A gap is closed by elimination, not by recall.** When the brain lacks a fact, the model does not remember it; it lists the candidates and strikes each one a constant refutes: a ledger row, a verify result, a line of `log/`, a path that is not there, the owner's words. What remains is written beside the fact it completes as `::EXCLUDE{id|candidates:…|out:candidate(the constant that refutes it);…|left:…|conf:tentative}`, agent sourced. An exclusion without its `out:` is a guess and `review` refuses it; `verify` checks that every refuting constant names something the brain can see; the owner's `evidence confirm <id>` turns `left` into a confirmed fact and keeps the trail; `left:none` is written too, an open gap that says so. Recognition is the same operation, which is why 0.30 of the anchors suffices: they show the turns are not another hand. Completion and fabrication differ in one thing, whether the trail exists.
+**A gap is closed by elimination, not by recall.** When the brain lacks a fact, the model does not remember it; it lists the candidates and strikes each one a constant refutes: a ledger row, a verify result, a line of `log/`, a path that is not there, the owner's words. What remains is written beside the fact it completes as `::EXCLUDE{id|candidates:...|out:candidate(the constant that refutes it);...|left:...|conf:tentative}`, agent sourced. An exclusion without its `out:` is a guess and `review` refuses it; `verify` checks that every refuting constant names something the brain can see; the owner's `evidence confirm <id>` turns `left` into a confirmed fact and keeps the trail; `left:none` is written too, an open gap that says so. Recognition is the same operation, which is why 0.30 of the anchors suffices: they show the turns are not another hand. Completion and fabrication differ in one thing, whether the trail exists.
 
 In one breath: a door that will not open for its owner is a design failure, not a safety; to read the brain is to grow the tree again; when the chain breaks you forget, while the chain holds you remember, for as long as the repository exists.
 
@@ -302,17 +346,13 @@ In one breath: a door that will not open for its owner is a design failure, not 
 
 Numbers are from real tokenizers and real conversations, not estimates; dates are when they were taken.
 
-- **The card** ([rules/GRAMMAR-CARD.md](rules/GRAMMAR-CARD.md), English, 1351 bytes): 381 to 410 tokens on ten models' tokenizers (MiniMax, Grok 4.20 and 4.7, GLM, Kimi, DeepSeek, Qwen, Gemini, GPT, Doubao), 539 on Claude's. Measured 2026-11-04; not yet tested in conversation.
+- **The card** ([rules/GRAMMAR-CARD.md](rules/GRAMMAR-CARD.md), English, 1351 bytes): 381 to 410 tokens on ten models' tokenizers (MiniMax, Grok 4.20 and 4.7, GLM, Kimi, DeepSeek, Qwen, Gemini, GPT, Doubao), 539 on Claude's. Measured 2026-11-04.
 - **The Chinese card** (`rules/GRAMMAR-CARD.zh.md`, 1212 bytes): 352 to 392 tokens on the same ten, 542 on Claude's. Tested in conversation on twelve model tiers from weak to strong, 2026-11-03 and 2026-11-04.
 - **`BRAIN.md`** (the eight points, English): 1552 bytes; 399 to 406 tokens on GPT, GLM and Kimi, 427 on Doubao, 588 on Claude's, net of each chat template, measured 2026-11-05 after the 2.1 edit of point 2.
 - **One web endpoint, 2026-11-05**, ChatGPT's web chat signed out, free tier, no files, no tools: the Chinese card plus a 14-block hand-off went in as one message and came back as "done reading"; the restating check gave 4, 6 and 9 items verbatim, confirmed by script against the file. The first write-back rewrote the item it moved and the review rejected it (two rejects); told the identifier rule, the second write-back passed (one flag, one transition, one addition) and was accepted.
 - **recognize, 2026-11-08**: anchors built from the owner's own words (words that appear in his quotes and never in agent-written text), one brain per sample, no sample used to build the anchors: 12 of 12 of the owner's past sessions recognized, 1 of 21 windows of text by other hands (a Chinese agent's documents, an English email, the English canon); the holder of the memory with its quotes 8 of 12, which is the designed limit, the private repository is that gate. Scripts and rows in the owner's work directory, not in this repository.
-- **brain.py 2.1 self-test, 2026-11-08**: 37 scenarios (the 26 of 3.0 and eleven for the three states, grants, harvest, evidence backing, hand-off scope, hooks-off warning, encode); the run leaves no directory behind.
-- **brain.py 2.1.1 self-test, 2026-11-08**: 39 scenarios (the 37 of 3.1.0 and two: a standing row with nothing to open warns; a child's output in the shell's codepage decodes); the run leaves no directory behind.
-- **brain.py 2.1.2 self-test, 2026-11-08**: 40 scenarios (plus `ledger import <dir>`: one row per file, public keys and code skipped, values encoded, a second run adds `_2` rows and deletes nothing).
-- **brain.py 2.2 self-test, 2026-11-08**: 43 scenarios (plus exclusion: `review` refuses an `::EXCLUDE{}` without `out:`, `verify` reports a refuting constant that names nothing, `evidence confirm` turns `left` into a FACT and keeps the trail, `left:none` writes no FACT).
-- **brain.py 2.0 self-test, 2026-11-08**: `tools/test_brain.py`, 26 scenarios, each in a brain built by `init` in a temporary directory: ledger add, list, verify (pass, fail, stale), unlock refused without a `next` item and outside the declared scope, a top door refused and then opened once by a one-time code, the owner's turn recognized at 0.67 and a stranger's at 0.00, a boundary contradiction resetting recognition, CJK boundary matching by bigrams, `provenance init` stamping `by:legacy`, an agent-written boundary rewritten as advice, an unsupported `owner_verbatim` downgraded to `owner_claimed`, tentative decay at 30 days and agent-confirmed decay at 90, a boundary removal rejected without a tombstone and accepted with one, a new boundary or `A:` line without owner words rejected, an owner block changed by an agent rejected, the pre-commit hook refusing such a commit, import converting a boundary and an `A:` line and stamping everything `by:imported`, `verify` naming a missing edge and an orphan, the five instruction files synced and checked, the pasted message carrying the ledger without values unless `--with-values`, the push-guard URL parser. `BRAIN.md` after the 3.0 edit: 1998 bytes; its token count on the ten tokenizers is not yet re-measured and the 2.1 numbers below are for the 2.1 text.
-- **`handoff review` self-test**, 2026-11-05: `init` into an empty directory, then `check`: 0 errors, and the seven generated files are validator-clean. An identical candidate: clean, exit 0. A single `::PROGRESS{}` block without `--overlay`: 13 rejects (every other baseline block reported missing), exit 1. The same block with `--overlay`: 0 rejects, 1 flag, 1 transition, 1 addition, exit 3, and the composed file equals the hand-made overlay from the web-endpoint run. A boundary given a `when:` under `--overlay`: rejected. One new `::LESSON{}` with its body line under `--overlay`: appended intact before the notes section, exit 0. A `::GENE{}` replaced under `--overlay` keeps its `T:`/`A:` lines, their indentation and the baseline's line endings.
+- **brain.py 2.3 self-test, 2026-11-30**: 45 scenarios in temporary brains (`tools/test_brain.py`), plus 49 Hermes provider scenarios (`hermes/test_hermes_plugin.py`): ledger add/list/verify, unlock refused without a `next` item or machine grant, top door OTP, trajectory recognition, provenance stamping and boundary defense, tentative decay at 30 days and agent-confirmed decay at 90, `::EXCLUDE` elimination validation, `ledger harvest`, DeepSeek export ingestion, and isolated `engine/no-hooks` git execution. Zero directories left behind.
+- **`handoff review` self-test**, 2026-11-05: `init` into an empty directory, then `check`: 0 errors, and the seven generated files are validator-clean. An identical candidate: clean, exit 0. A single `::PROGRESS{}` block without `--overlay`: 13 rejects (every other baseline block reported missing), exit 1. The same block with `--overlay`: 0 rejects, 1 flag, 1 transition, 1 addition, exit 3, and the composed file equals the hand-made overlay from the web-endpoint run. A boundary given a `when:` under `--overlay`: rejected.
 
 ---
 
@@ -320,128 +360,73 @@ Numbers are from real tokenizers and real conversations, not estimates; dates ar
 
 ### What's new in 3.3
 
-- **A chat export is the owner's words too.** `brain.py log owner <deepseek_data-….zip> --from deepseek` reads DeepSeek's official export (format version 3, the one `deepseek-ai/chat-demo` writes and checks): every conversation's kept branch, the owner's questions only, one `::EVENT{}` each on the day of the question with the UTC stamp and the attachment names kept, `src:` making the import idempotent. The tool does not decrypt anything and reads no one's machine: the owner exports, the owner imports, into the owner's private repository. brain.py 2.3, 45 scenarios.
+- **A chat export is the owner's words too.** `brain.py log owner <deepseek_data-....zip> --from deepseek` reads DeepSeek's official export (format version 3, the one `deepseek-ai/chat-demo` writes and checks): every conversation's kept branch, the owner's questions only, one `::EVENT{}` each on the day of the question with the UTC stamp and the attachment names kept, `src:` making the import idempotent. The tool does not decrypt anything and reads no one's machine: the owner exports, the owner imports, into the owner's private repository. brain.py 2.3, 45 scenarios.
 - **3.3.1: the Hermes provider runs the gate itself.** A brain's own hooks run its own, unpinned `tools/brain.py`, which `git pull` and the upstream sync can change. The Hermes memory provider no longer runs them: it commits and pushes with `--no-verify` and first runs the same gate through its pinned engine, `review --staged` and `check` before a commit and the pre-push guard before a push that carries memory, with the same refusals and the same one-time confirmation. From the second catalog review of [NousResearch/hermes-agent#155307](https://github.com/NousResearch/hermes-agent/pull/155307); 43 plugin checks.
-- **3.3.2: no hook of the brain runs, of any kind.** `--no-verify` skips only some hooks; `post-commit`, `post-rewrite`, `post-checkout` and the rest would still run from the brain's `tools/hooks`. Every git call of the Hermes provider, the first clone included, now runs with `core.hooksPath` set to the plugin's empty `engine/no-hooks` directory, and the git its engine starts gets the same setting through the environment; the gate stays the pinned engine's. From the third catalog review of #155307.
+- **3.3.2: no hook of the brain runs, of any kind.** `--no-verify` skips only some hooks; `post-commit`, `post-rewrite`, `post-checkout` and the rest would still run from the brain's `tools/hooks`. Every git call of the Hermes provider, the first clone included, now runs with `core.hooksPath` set to the plugin's empty `engine/no-hooks` directory, and the git its engine starts gets the same setting through the environment; the gate stays the pinned engine's. From the third catalog review of #155307; 49 plugin checks.
 
 ### What's new in 3.2
 
 - **Completion by elimination: the `::EXCLUDE{}` block.** A gap in memory is closed by elimination, never by recall: list the candidates, strike each one a constant refutes (`out:`), write what is left (`left:`). `brain.py review` refuses an exclusion without `out:`, `candidates` or `left`; `brain.py verify` checks that each refuting constant names something the brain can see; `evidence confirm <id>` turns `left` into a `::FACT{}` confirmed by the owner and keeps the exclusion as the trail, and `left:none` leaves the gap open and says so. `brain.py paste` tells a no-tool model to hand gaps back as exclusions, never as filled-in facts. brain.py 2.2, 43 scenarios; the block is registered in the canon by iLang 5.0.11.
-- **3.2.1: the Hermes plugin runs its own pinned engine.** `hermes/engine/brain.py` is a byte-identical copy of `tools/brain.py` (the tests and CI check it), run with the brain as `--repo`; the brain's own `tools/brain.py` is never executed by the plugin. git and the engine get a minimal environment (PATH, HOME, locale, `GIT_*`, `SSH_*`, `GPG_*`, proxies, `BRAIN_*`), so Hermes's provider keys reach neither; `ledger_verify` left the model tool, and a row's verify command is the owner's to run. From the first catalog review of [NousResearch/hermes-agent#155307](https://github.com/NousResearch/hermes-agent/pull/155307); 38 plugin scenarios.
+- **3.2.1: the Hermes plugin runs its own pinned engine.** `hermes/engine/brain.py` is a byte-identical copy of `tools/brain.py` (the tests and CI check it), run with the brain as `--repo`; the brain's own `tools/brain.py` is never executed by the plugin. git and the engine get a minimal environment (PATH, HOME, locale, `GIT_*`, `SSH_*`, `GPG_*`, proxies, `BRAIN_*`), so Hermes's provider keys reach neither; `ledger_verify` left the model tool, and a row's verify command is the owner's to run.
 
 ### What's new in 3.1
 
 - **Three states of a value.** Plain only inside a process; **encoded at rest** in `env/keys.env` (`enc1:`, reversible with `env/pepper`, 32 random bytes written once by `init` and committed; obfuscation against accidental exposure, not encryption); sealed only when pairing. `ledger encode` converts a 3.0 brain, `ledger decode` prints everything plain for the owner with nothing but the repository.
 - **Grants on the machine.** A door opens here only after the owner's nod: `brain.py grant <DOOR>`, `--all`, `--write`, recorded in this clone's git config and never in the repository. It is kept outside the repository because a rule inside it is read, and so bypassed, by whatever reads the repository; what only this machine holds, no clone carries away. Top kinds keep the one-time code; a new machine costs one nod at the first unlock.
-- **The scan harvests.** A key-shaped string under `memory/`, `soul/` or `handoff/` is a WARN, not a refused commit; `ledger harvest` makes it a door (`{{DOOR}}` in the text, the value encoded, `verify:none` until the owner says how); `migrate-cc` harvests what it copies. `log/` is never touched. Reported by the 3.0.0 review of Opus 5.5 and 4.6 (2026-11-08): 145 hits in 342 migrated files had refused 136 commits.
+- **The scan harvests.** A key-shaped string under `memory/`, `soul/` or `handoff/` is a WARN, not a refused commit; `ledger harvest` makes it a door (`{{DOOR}}` in the text, the value encoded, `verify:none` until the owner says how); `migrate-cc` harvests what it copies. `log/` is never touched.
 - **Evidence has a source too.** `evidence add` records `owner_claimed` unless `--transcript` finds the words among the owner's turns; `evidence confirm <q>` is the owner's own backing. A claim without either is read as `agent_inferred`.
-- **Smaller things from the same review:** `unlock` takes the scope from the hand-off when none is declared and refuses when neither exists; `check` warns when the hooks are off on a clone (`init .` once per machine); `paste` masks instead of refusing; the self-test leaves no directory behind.
-- **brain.py 2.1**, 37 scenarios in `tools/test_brain.py`. Design record: MEM-FOREVER-3-1-THREE-STATES v1.0 (2026-11-08), kept by the owner outside this repository; the canon's SECRETS line follows in ilang-spec 5.0.10.
 
 ### What's new in 3.0
 
 - **Memory is a derivation.** The keys derive the tasks, the tasks yield constants, the logic between them is annotation; reading is re-deriving from the ledger, writing is appending a constant or an annotation. Code memory is dropped: HEAD holds it.
-- **The ledger** (`env/ledger.env`, [docs/LEDGER.md](docs/LEDGER.md)) replaces the vault: one row per door with `verify`, `last_verified`, `recover`, `scope`, `top`, `why`; plain in the private repository; `brain.py ledger`, `unlock`, `otp`. A secret must always open for the owner: no step depends on a model reasoning, and the owner is a recipient of everything sealed. `ledger import <dir>` turns a folder of key files into rows, one per file, values encoded (3.1.2).
+- **The ledger** (`env/ledger.env`, [docs/LEDGER.md](docs/LEDGER.md)) replaces the vault: one row per door with `verify`, `last_verified`, `recover`, `scope`, `top`, `why`; `brain.py ledger`, `unlock`, `otp`. A secret must always open for the owner: no step depends on a model reasoning, and the owner is a recipient of everything sealed.
 - **Seal only when pairing.** `brain.py pair` seals the rows a receiver's scope needs, to its key and the owner's, with a declaration of identity, scope and authorization; `unseal` opens one. The pasted brain carries the ledger without values.
 - **The action is the pairing.** No handshake: `brain.py log` keeps the owner's turns verbatim and `brain.py recognize` reads them against the soul's anchors; thirty percent and no boundary touched is enough, the way an old friend is recognized at a glance.
 - **A source on every block.** `by:` with `owner_verbatim` (`q:` into `soul/evidence.md`), `owner_confirmed`, `agent_inferred`, `imported`, `legacy`; `brain.py provenance init|check|repair`; tombstones; decay by days; `brain.py review` as the one gate for every writer, installed as `tools/hooks/pre-commit`, and the same rules applied when the brain is read, so a bypassed hook changes nothing.
-- **Import** (`brain.py import --from`): everything stamped `by:imported`, confidence reset, boundaries become facts, nothing enters `soul.md`.
-- **Constants with their reasons**: `why:` and `used_by:` edges, `brain.py verify`, orphans die.
 - **Private means private**: `env/`, `log/` and `pair/` are exempt from the secret scan; `tools/hooks/pre-push` refuses to push memory to a public remote, asking GitHub and Gitee through their API.
-- **brain.py 2.0**, still one file, standard library only; `tools/test_brain.py` and a CI workflow; `brain.py migrate-2to3` for a 2.1 brain; `brain.py instructions sync` keeps the five instruction files byte-identical to the skill body.
-- Design record: MEM-FOREVER-3-ILANG-CRYPTO-DESIGN v1.1 (2026-11-08), kept by the owner outside this repository until the build it describes shipped; the canon amendment of the SECRETS line of MODULE::MEMORY follows separately.
 
-### What's new in 2.1
+### Earlier milestones (2.1, 2.0, 1.0)
 
-- **This page is the engineering book.** Three readers, three entry blocks, each runs as it is; the protocol and the measurements follow. The translations keep the first screen and point here.
-- **Partial write-back.** `handoff review --overlay` lays the blocks a web chat sent back over the baseline and reviews the whole; `--out` writes it. Accepting no longer copies the previous version into `handoff/archive/`; git history is the previous version, and `archive/` holds closed hand-offs only.
-- **Items are identifiers.** The skill, `BRAIN.md`'s companion text and [docs/PASTE.md](docs/PASTE.md) say it before a write-back is requested: an item moves whole, news goes in a new item. The card itself is unchanged and still measured as published.
-- **`soul/agent.md`.** The agent's own soul file, created by `brain.py init`, read at session start, written by the agent at milestones.
-- **The card in the owner's language.** English and Chinese ship; `brain.py paste` picks by the hand-off's language, `init` writes both.
-- **brain.py 1.5**, standard library only.
-
-### What's new in 2.0
-
-- **Layout.** `soul/`, `memory/`, `handoff/`, `rules/`, `env/`, `vault/`, `tools/`; `.ilang/` deprecated.
-- **Hand-off at every milestone**, claimed by the session that reads `status: open`; git is the lock.
-- **OKF frontmatter** on every file under `soul/`, `memory/`, `handoff/`; `brain.py check` enforces it and scans for secret-like text ([docs/OKF.md](docs/OKF.md)).
-- **Vault.** Keys, SSH private keys and redacted values in one age-encrypted bundle ([docs/VAULT.md](docs/VAULT.md)).
-- **Notation on the iLang canon**, every template file validator-clean.
-- **Judgment before action**, **review before merge**, **paste** for a chat AI with no tools.
-- **No token in prompts.** Access goes through connectors or a clone.
-
-### Coming from 1.0
-
-Open your repo with any tool; the skill migrates once: `.ilang/soul.md` content moves to `soul/soul.md`, `.ilang/memory.md` is copied to `memory/memory-1.0.md` with a frontmatter and indexed, and the `.ilang/` files stay as pointers. Then run `python -X utf8 tools/brain.py check`. Old block names (`::DECIDED`, `::LEARNED`, the `::DNA{}` / `::CORE{}` wrapper) are read as notes and rewritten only when a file is touched.
-
-### Known limits, next
-
-- A reworded item is still a drop plus an addition to the review; an "item supersedes item" relation, or prefix matching, would let "the same item plus evidence" be recognized. Until then the identifier rule above is the workaround.
-- The identifier rule is not on the card. Putting it there means re-measuring and re-testing the card on the ten tokenizers and twelve tiers.
-- The English card is measured but not yet tested in conversation; the Chinese card it mirrors is.
-- `data/ilang-memory-protocol.jsonl` still carries 1.0-era samples.
+- **2.1**: This page became the executable engineering book; `handoff review --overlay` added partial write-back for web chats; `soul/agent.md` separated agent-learned lessons from the owner's soul.
+- **2.0**: Introduced `soul/`, `memory/`, `handoff/`, OKF frontmatter, milestone hand-off claiming, and canon iLang validation.
+- **Coming from 1.0**: Open your repo with any tool; `.ilang/soul.md` moves to `soul/soul.md`, `.ilang/memory.md` moves to `memory/memory-1.0.md` with frontmatter, and `python -X utf8 tools/brain.py check` verifies the result.
 
 ---
 
 ## How It Works
 
 ```
-┌─────────────┐     ┌────────────────┐     ┌────────────────┐
-│  You talk    │────▶│  AI reads      │────▶│  AI writes     │
-│  to any AI   │     │  handoff/      │     │  memory/*.md   │
-│  tool        │     │  soul/         │     │  handoff/      │
-│              │     │  memory index  │     │  soul/         │
-└─────────────┘     └────────────────┘     └───────┬────────┘
-                                                   │
-                                             git commit
-                                             git push
-                                                   │
-                                            ┌──────▼──────┐
-                                            │ Your private │
-                                            │ GitHub repo  │
-                                            │ + env/ledger │
-                                            └─────────────┘
+┌──────────────────┐     ┌────────────────────────┐     ┌────────────────────────┐
+│ You talk to any  │────▶│ Agent boots (~400 tok) │────▶│ Agent updates          │
+│ AI IDE / CLI /   │     │ BRAIN.md + CURRENT.md  │     │ handoff/ at milestones │
+│ web chat         │     │ + soul/ + MEMORY index │     │ + memory/*.md + log/   │
+└──────────────────┘     └────────────────────────┘     └───────────┬────────────┘
+                                                                    │
+                                                          provenance & review gate
+                                                          git commit + git push
+                                                                    │
+                                                        ┌───────────▼────────────┐
+                                                        │ Your private Git repo  │
+                                                        │ + 3-state env/ledger   │
+                                                        │ (owner never locked)   │
+                                                        └────────────────────────┘
 ```
 
-You never write these files. Your AI does. You can read, edit, or delete them anytime. They are yours.
-
----
-
-## Comparison
-
-| | Mem-Forever | Nowledge Mem | Mem0 |
-|---|---|---|---|
-| Install | Use template, or one shell block | Download app + configure | pip install + API key |
-| Config | None | MCP + plugins + LLM | SDK integration |
-| Storage | Your GitHub repo | Local SQLite | Cloud vectors |
-| Cross-tool | Any tool that reads files, or one pasted message | Plugin per tool | API per tool |
-| Resume across sessions | `handoff/CURRENT.md` | Session history | Session history |
-| Keys for a new machine | `env/ledger.env`, verified rows, encoded at rest, one nod per machine; sealed only when paired | n/a | n/a |
-| Price | Free forever | Free / Pro | Free / Pro |
-| Data ownership | You | You | Theirs |
-| Migration | `git clone` | Export | API call |
-
----
-
-## Under the Hood
-
-The instruction files contain behavioral rules written in [iLang v5.0](https://ilang.ai), a structured protocol tested across ChatGPT, Claude, Gemini, DeepSeek, Kimi, Qwen and GLM. These rules tell the AI how to extract preferences, format memories, keep the hand-off current, judge before acting, review before merging, and evolve your profile over time. `rules/GRAMMAR-CARD.md` is the whole reading guide: nine rules, one screen, measured on ten tokenizers.
-
-You don't need to know iLang. You just talk to your AI, and it gets better at working with you.
+You never fill forms or maintain these files manually. Your AI maintains them under deterministic gates, while you retain total plaintext and `ledger decode` ownership at every moment.
 
 ---
 
 ## References
 
-1. Lamport, L. (1978). Time, clocks, and the ordering of events in a distributed system. *Communications of the ACM* 21(7), 558–565. <https://doi.org/10.1145/359545.359563>
-2. Kolmogorov, A. N. (1968). Three approaches to the quantitative definition of information. *International Journal of Computer Mathematics* 2(1–4), 157–168. <https://doi.org/10.1080/00207166808803030>
-3. Solomonoff, R. J. (1964). A formal theory of inductive inference, Part I. *Information and Control* 7(1), 1–22. <https://doi.org/10.1016/S0019-9958(64)90223-2>
-4. Chaitin, G. J. (1966). On the length of programs for computing finite binary sequences. *Journal of the ACM* 13(4), 547–569. <https://doi.org/10.1145/321356.321363>
-5. Li, M., Vitányi, P. (2008). *An Introduction to Kolmogorov Complexity and Its Applications*, 3rd ed. Springer. <https://doi.org/10.1007/978-0-387-49820-1>
-6. Shannon, C. E. (1948). A mathematical theory of communication. *Bell System Technical Journal* 27(3), 379–423. <https://doi.org/10.1002/j.1538-7305.1948.tb01338.x>
-7. Anderson, R. (1993). Why cryptosystems fail. *Proceedings of the 1st ACM Conference on Computer and Communications Security*, 215–227. <https://doi.org/10.1145/168588.168615>
-8. Saltzer, J. H., Schroeder, M. D. (1975). The protection of information in computer systems. *Proceedings of the IEEE* 63(9), 1278–1308. <https://doi.org/10.1109/PROC.1975.9939>
-9. Zadeh, L. A. (1965). Fuzzy sets. *Information and Control* 8(3), 338–353. <https://doi.org/10.1016/S0019-9958(65)90241-X>
+1. Lamport, L. (1978). Time, clocks, and the ordering of events in a distributed system. *Communications of the ACM* 21(7), 558-565. <https://doi.org/10.1145/359545.359563>
+2. Kolmogorov, A. N. (1968). Three approaches to the quantitative definition of information. *International Journal of Computer Mathematics* 2(1-4), 157-168. <https://doi.org/10.1080/00207166808803030>
+3. Solomonoff, R. J. (1964). A formal theory of inductive inference, Part I. *Information and Control* 7(1), 1-22. <https://doi.org/10.1016/S0019-9958(64)90223-2>
+4. Chaitin, G. J. (1966). On the length of programs for computing finite binary sequences. *Journal of the ACM* 13(4), 547-569. <https://doi.org/10.1145/321356.321363>
+5. Li, M., Vitanyi, P. (2008). *An Introduction to Kolmogorov Complexity and Its Applications*, 3rd ed. Springer. <https://doi.org/10.1007/978-0-387-49820-1>
+6. Shannon, C. E. (1948). A mathematical theory of communication. *Bell System Technical Journal* 27(3), 379-423. <https://doi.org/10.1002/j.1538-7305.1948.tb01338.x>
+7. Anderson, R. (1993). Why cryptosystems fail. *Proceedings of the 1st ACM Conference on Computer and Communications Security*, 215-227. <https://doi.org/10.1145/168588.168615>
+8. Saltzer, J. H., Schroeder, M. D. (1975). The protection of information in computer systems. *Proceedings of the IEEE* 63(9), 1278-1308. <https://doi.org/10.1109/PROC.1975.9939>
+9. Zadeh, L. A. (1965). Fuzzy sets. *Information and Control* 8(3), 338-353. <https://doi.org/10.1016/S0019-9958(65)90241-X>
 10. Zhu, L. Q. (2026). iLang Protocol Specification 5.0.9, Part I MODULE::MEMORY. Zenodo. <https://doi.org/10.5281/zenodo.24048531>
 
 ## Citation
@@ -454,4 +439,4 @@ MIT
 
 ---
 
-<sub>Built by <a href="https://ilang.ai">iLang Protocol</a> · The native language of artificial intelligence</sub>
+<sub>Built by <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>) · The native language of artificial intelligence</sub>

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mem-Forever · memory that outlives the session</title>
-<meta name="description" content="A persistent memory layer for AI agents on the iLang protocol. One private Git repository: a profile, one file per memory, a hand-off note that says where you stopped, a ledger of keys that opens every door. Any tool that reads files can use it; a chat with no tools gets it pasted.">
+<title>Mem-Forever · Remember everything. Zero context rot. Never locked out.</title>
+<meta name="description" content="Git-native persistent AI memory on iLang v5.0: Kolmogorov generative derivation remembers everything at ~400 tokens with zero context rot, 3-state key ledger + out-of-repo machine grants, and zero-lockout owner supremacy.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e9eaec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1b1d" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ilang-ai.github.io/Mem-Forever/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mem-Forever · memory that outlives the session">
-<meta property="og:description" content="A persistent memory layer for AI agents on the iLang protocol. One private Git repository: profile, one file per memory, a hand-off note, a ledger of keys. Any tool that reads files can use it; a chat with no tools gets it pasted.">
+<meta property="og:title" content="Mem-Forever · Remember everything. Zero context rot. Never locked out.">
+<meta property="og:description" content="Git-native persistent AI memory on iLang v5.0: Kolmogorov generative derivation remembers everything at ~400 tokens with zero context rot, 3-state key ledger + out-of-repo machine grants, and zero-lockout owner supremacy.">
 <meta property="og:url" content="https://ilang-ai.github.io/Mem-Forever/">
 <meta property="og:image" content="https://ilang-ai.github.io/Mem-Forever/assets/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -184,6 +184,36 @@ footer a{color:var(--ink-2)}
     </figure>
   </section>
 
+  <section id="guarantees" class="wrap">
+    <h2>Four algorithmic guarantees</h2>
+    <ul class="rows">
+      <li>
+        <h3>1. Remembers everything permanently</h3>
+        <div>
+          <p>Instead of hoarding lossy vector chunks, Mem-Forever models memory after Kolmogorov complexity (<code>K -&gt; T -&gt; C</code>): a ledger of doors (<code>env/ledger.env</code>), a milestone hand-off (<code>handoff/CURRENT.md</code>), and irreducible reasoning plus verbatim phrasing (<code>soul/</code>, <code>memory/</code>, <code>log/</code>). Missing facts are closed by deterministic elimination (<code>::EXCLUDE</code>), never guessed recall.</p>
+        </div>
+      </li>
+      <li>
+        <h3>2. Never gets dumb from remembering too much</h3>
+        <div>
+          <p>Code, file trees and live server states are never duplicated into memory (<code>M ∩ live(S) = ∅</code>); live state is read from <code>HEAD</code> on demand, preventing stale-memory poisoning. Every session boots through <code>BRAIN.md</code> at roughly 400 tokens plus a one-line index, loading topic files and keys lazily only when an active <code>next</code> item names them.</p>
+        </div>
+      </li>
+      <li>
+        <h3>3. Effortless, zero-stress security</h3>
+        <div>
+          <p>Zero cloud servers and zero telemetry. Keys stay <code>plain</code> only inside a process, <code>encoded</code> at rest (<code>enc1:</code> with repository pepper so grep, screenshots and pastes never leak secrets), and age-<code>sealed</code> only when pairing. Keys unlock only when an active task names the door and this machine's local <code>.git/config</code> holds an out-of-repo grant. Provenance gates block any agent or import from weakening a <code>::BOUNDARY</code>.</p>
+        </div>
+      </li>
+      <li>
+        <h3>4. The owner is never locked out</h3>
+        <div>
+          <p>A door that refuses to open for its owner is a design failure, not safety. Every gate disciplines the AI agent, never you. Holding nothing but your private Git repository and Python's standard library, <code>python -X utf8 tools/brain.py ledger decode</code> recovers every plain credential in one second with zero passphrases to forget and zero LLM reasoning in the loop.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
   <section id="ways" class="wrap">
     <h2>Three ways in</h2>
     <ul class="rows">
@@ -191,7 +221,7 @@ footer a{color:var(--ink-2)}
         <h3>A coding agent with the repo on disk</h3>
         <div>
           <p>It reads its own instruction file, then the hand-off, then the profile, and works on the files directly. Every save is its own commit, pushed at once.</p>
-          <p class="tools">Claude Code, Cursor, Codex, Copilot, Gemini&nbsp;CLI, Hermes</p>
+          <p class="tools">Claude Code, Codex, Antigravity, Cursor, Windsurf, Copilot, Gemini&nbsp;CLI, Hermes</p>
         </div>
       </li>
       <li>
@@ -255,14 +285,14 @@ review: REJECTED (3); baseline stays; nothing written</pre></div>
 
   <section id="tools" class="wrap">
     <h2>Works with the tools you already use</h2>
-    <p class="tools-row"><b>Claude Code</b> reads <code>CLAUDE.md</code>, <b>Cursor</b> reads <code>.cursorrules</code>, <b>Codex</b> reads <code>AGENTS.md</code>, <b>Copilot</b> reads <code>.github/copilot-instructions.md</code>, <b>Gemini CLI</b> reads <code>GEMINI.md</code>. The five files carry the same text. Web chats take <code>BRAIN.md</code> as their instructions and reach the repo through a connector, a&nbsp;Drive&nbsp;mirror&nbsp;or&nbsp;a&nbsp;pasted&nbsp;message.</p>
+    <p class="tools-row"><b>Claude Code</b> reads <code>CLAUDE.md</code>, <b>Google Antigravity</b> and <b>Gemini CLI</b> read <code>GEMINI.md</code> / <code>AGENTS.md</code>, <b>Codex</b> reads <code>AGENTS.md</code>, <b>Cursor</b> and <b>Windsurf</b> read <code>.cursorrules</code>, <b>Copilot</b> reads <code>.github/copilot-instructions.md</code>, and <b>Hermes Agent</b> runs its pinned memory provider. Web chats take <code>BRAIN.md</code> as their instructions and reach the repo through a connector, a&nbsp;Drive&nbsp;mirror&nbsp;or&nbsp;a&nbsp;pasted&nbsp;message.</p>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Built by <a href="https://ilang.ai">iLang Protocol</a>. MIT.</span>
-    <span>Release <a href="https://github.com/ilang-ai/Mem-Forever/releases/tag/v2.1.0">v2.1.0</a>, DOI <a href="https://doi.org/10.5281/zenodo.22865160">10.5281/zenodo.22865160</a></span>
+    <span>Built by <a href="https://ilang.ai">iLang Protocol</a> (<a href="https://x.com/ilanginc">@ilanginc</a>). MIT.</span>
+    <span>Release <a href="https://github.com/ilang-ai/Mem-Forever/releases/tag/v3.3.2">v3.3.2</a>, DOI <a href="https://doi.org/10.5281/zenodo.22865160">10.5281/zenodo.22865160</a></span>
     <span><a href="https://github.com/ilang-ai/Mem-Forever/blob/main/docs/README.zh.md" lang="zh" hreflang="zh">中文版</a></span>
   </div>
 </footer>
