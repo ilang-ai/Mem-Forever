@@ -2,6 +2,10 @@
 
 One `## YYYY-MM-DD` section per day, newest first, prose bullets (OKF v0.2 reserved file). Record changes to the layout, rules and tools here. Memories go to `memory/`, progress goes to `handoff/CURRENT.md`.
 
+## 2026-12-10
+
+- Mem-Forever 3.4.0, local first: the memory a client looks for is on the machine it runs on (this repository's clone there and the client's own memory store); the remote copy of the brain is read second, to cross-check; a remote-only item is a sync gap to report, never a reason to overwrite the local copy. Session Start of the skill and point 3 of `BRAIN.md` say so (the five instruction files and the Hermes copy follow), the skill's `::GENE{}` says `v:3.4`, `BRAIN.md` measures 568 tokens on o200k_base and the README names that number. Cause: on 2026-12-10 an agent that could reach only the remote copy searched it for what sat on the owner's machine, which is backed up in full every day. No change to tools/brain.py.
+
 ## 2026-11-30
 
 - Mem-Forever 3.3.2, the Hermes plugin after the third catalog review (https://github.com/NousResearch/hermes-agent/pull/155307): `--no-verify` skips only pre-commit, commit-msg and pre-push, so post-commit, post-rewrite, post-checkout, reference-transaction and the other hooks could still run from the brain's `tools/hooks`. Every git call of the provider, the first clone included, now runs with `core.hooksPath` set to the plugin's empty `hermes/engine/no-hooks`, and `_env()` puts the same setting in `GIT_CONFIG_PARAMETERS` for the git the engine starts. The plugin test drops marker hooks of eleven kinds and shows a plain `--no-verify` commit still fires post-commit while the provider's commit, push, `pull --rebase`, first clone and an engine-environment commit fire none.

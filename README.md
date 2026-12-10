@@ -38,7 +38,7 @@ pretty_name: Mem-Forever
 ### *Remember everything. Zero context rot. Effortless security. And the owner is never locked out.*
 
 [![Stars](https://img.shields.io/github/stars/ilang-ai/Mem-Forever?style=for-the-badge&color=d4a858&labelColor=0b0f1a)](https://github.com/ilang-ai/Mem-Forever/stargazers)
-[![Release](https://img.shields.io/badge/release-v3.3.2-d4a858?style=for-the-badge&labelColor=0b0f1a)](https://github.com/ilang-ai/Mem-Forever/releases)
+[![Release](https://img.shields.io/badge/release-v3.4.0-d4a858?style=for-the-badge&labelColor=0b0f1a)](https://github.com/ilang-ai/Mem-Forever/releases)
 [![Tests](https://img.shields.io/github/actions/workflow/status/ilang-ai/Mem-Forever/tests.yml?branch=main&style=for-the-badge&label=Tests&labelColor=0b0f1a)](https://github.com/ilang-ai/Mem-Forever/actions)
 [![Protocol](https://img.shields.io/badge/protocol-iLang_v5.0-1e3a8a?style=for-the-badge&labelColor=0b0f1a)](https://ilang.ai)
 [![License](https://img.shields.io/badge/license-MIT-d4a858?style=for-the-badge&labelColor=0b0f1a)](LICENSE)
@@ -212,7 +212,7 @@ python -X utf8 tools/brain.py handoff review returned.md --overlay --out candida
 | Gemini web | Gem instructions + Drive | Paste `BRAIN.md`; mirror the repo to Drive |
 | Any chat AI, no tools | One pasted message | §1: the card plus the hand-off; it writes back blocks in a code fence |
 
-`BRAIN.md` is the eight-point entry a chat AI with a connector reads first; it is kept under about 400 tokens on the receiving model's tokenizer (§5).
+`BRAIN.md` is the eight-point entry a chat AI with a connector reads first; it is kept at about 570 tokens on the receiving model's tokenizer (§5).
 
 **Working on a different project?** One sentence restores full context: *"My brain repo is at `https://github.com/YOU/brain`. Read `BRAIN.md` there, then come back here."* Give the agent access through its own connector (GitHub app, Drive) or a local clone. Never paste a token into a prompt; keys are rows of the ledger (`env/ledger.env`, [docs/LEDGER.md](docs/LEDGER.md)) and reach the agent only when the work reaches their door.
 
@@ -359,6 +359,10 @@ Numbers are from real tokenizers and real conversations, not estimates; dates ar
 ---
 
 ## 6. Versions
+
+### What's new in 3.4
+
+- **Local first.** The memory a client looks for is on the machine it runs on: this repository's clone there and the client's own memory store. That copy is the original; the remote copy of the brain is read second, to cross-check it, and a remote-only item is a sync gap to report, never a reason to overwrite the local copy. Session Start of the skill and point 3 of `BRAIN.md` say so, after an agent that could reach only the remote copy searched it for what sat on the owner's machine (2026-12-10).
 
 ### What's new in 3.3
 

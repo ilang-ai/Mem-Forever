@@ -34,8 +34,8 @@ authors:
 repository-code: "https://github.com/ilang-ai/Mem-Forever"
 url: "https://github.com/ilang-ai/Mem-Forever"
 license: MIT
-version: "3.3.2"
-date-released: "2026-11-30"
+version: "3.4.0"
+date-released: "2026-12-10"
 keywords:
   - AI memory
   - persistent memory

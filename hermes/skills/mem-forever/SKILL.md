@@ -12,7 +12,7 @@ metadata:
 
 # mem-forever
 
-::GENE{mem-forever|v:3.3|spec:ilang-v5.0}
+::GENE{mem-forever|v:3.4|spec:ilang-v5.0}
   T:this_repo_is_user_memory
   T:verify_the_ledger_before_the_handoff
   T:read_handoff_first
@@ -80,6 +80,8 @@ tools/brain.py        ← check, ledger, unlock, otp, pair, log, recognize, prov
 - A chat AI with no tools gets one pasted message: the notation card plus the hand-off. `python -X utf8 tools/brain.py paste` builds it in the owner's language; `docs/PASTE.md` has the one check to run first. It hands changes back as blocks in a code fence; tell it first that items are identifiers (an item moves whole, new material goes in a new item); a tool that can write git reviews and records them.
 
 ## Session Start
+
+Local first. Look for memory on the machine the client runs on: this repository's clone there and the client's own memory store. That copy is the original; the remote copy of this brain is read second, to cross-check it. What the remote has and the local copy lacks is a sync gap to report, never a reason to overwrite the local copy.
 
 0. Keys first: `python -X utf8 tools/brain.py ledger verify`. A door that fails is a stale row: say so, do not pretend it opens. Nothing is unlocked yet; a key reaches your context only when a `next` item names its door.
 1. Read `handoff/CURRENT.md`. Tell the user in two sentences what was done, what comes next and what is unverified. If `status: open`, append yourself to `claimed_by`, set `status: claimed`, commit `handoff: claim by <agent>`.
