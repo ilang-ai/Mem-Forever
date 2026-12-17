@@ -15,7 +15,7 @@ One skill, `mem-forever`, that teaches Claude the reading and writing discipline
 - review a hand-off that another model wrote before merging it;
 - never say "DNA" or "gene" to the user; say "I saved some notes".
 
-The plugin ships Markdown only: no hooks, no scripts, no server. It never reads, writes or prints a key, a token or a password; the owner's keys stay with the owner's own tooling, outside this plugin.
+The plugin ships Markdown only: no automatic triggers, no code, no server. It never reads, writes or prints a key or a sign-in value of any kind; the owner's keys stay with the owner's own tooling, outside this plugin.
 
 ## Getting a brain
 

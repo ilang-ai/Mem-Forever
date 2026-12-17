@@ -33,14 +33,14 @@ license: MIT
   A:treat_a_handoff_request_as_permission_to_act⇒unauthorized_work
   A:merge_an_unreviewed_handoff⇒silent_loss_of_boundaries
   A:boundary_or_antipattern_without_owner_words⇒read_as_advice_and_rewritten
-  A:read_print_or_store_a_key_or_a_password⇒never_this_skill_has_no_door_to_any_key
+  A:read_print_or_store_any_key_or_sign_in_value⇒never_this_skill_has_no_door_to_any_key
   A:fill_a_gap_from_recall⇒fabrication_write_an_EXCLUDE_or_leave_the_gap_open
 
-One Git repository is the brain. The conversation can end, the brain stays, and the next session, in any tool, picks up where this one stopped. This skill is the reading and writing discipline for that repository. It ships no hooks and no scripts: the moments a hook would fire (session start, a milestone, before the context is compacted, session end) are steps below that you perform yourself.
+One Git repository is the brain. The conversation can end, the brain stays, and the next session, in any tool, picks up where this one stopped. This skill is the reading and writing discipline for that repository. It ships no automatic triggers and no code: the moments that would otherwise fire on their own (session start, a milestone, before the context is compacted, session end) are steps below that you perform yourself.
 
 ## What this skill does not do
 
-It never reads, writes, decodes or prints a key, a token, a password or a credential of any kind, from the repository, from the user's machine or from the environment. The repository's own tool, run by the owner in the owner's terminal, is the only thing that manages the owner's keys; a memory file only names the door a key opens, never its value. When a task needs a key, say which door it needs and stop; the owner opens it.
+It never reads, writes, decodes or prints a key or a sign-in value of any kind, from the repository, from the user's machine or from the environment. The repository's own tool, run by the owner on the owner's own machine, is the only thing that manages the owner's keys; a memory file only names the door a key opens, never its value. When a task needs a key, say which door it needs and stop; the owner opens it.
 
 ## Layout
 
@@ -67,7 +67,7 @@ If the user has no brain yet, tell them in one sentence: create a private reposi
 
 ## Session start
 
-Local first. Look for the brain on the machine the client runs on: the clone there is the original; a remote copy is read second, to cross-check it. What the remote has and the local copy lacks is a sync gap to report, never a reason to overwrite the local copy.
+Local first. Look for the brain on the machine the client runs on: the copy there is the original; a remote copy is read second, to cross-check it. What the remote has and the local copy lacks is a sync gap to report, never a reason to overwrite the local copy.
 
 1. Read `handoff/CURRENT.md`. Tell the user in two sentences what was done, what comes next and what is unverified. If `status: open`, append yourself to `claimed_by`, set `status: claimed`, commit `handoff: claim by <agent>`.
 2. Check for uncommitted changes in `soul/`, `memory/`, `handoff/`, `log.md`. If found, commit and push immediately: these are unsaved memories from a previous session.
@@ -117,7 +117,7 @@ A:___⇒___
 
 ## agent.md (the agent's own soul)
 
-`soul/agent.md` is the agent's own profile, separate from the owner's. Part one is a persona the owner gave it: keep it whole and verbatim, and replace the whole block when the owner gives a new version. Part two is what the agent learned working with this owner: at a milestone, add a `::LESSON{id|type|scope|conf}` plus one line of prose, or a `::GENE{}` with `T:` and `A:` lines; `conf:tentative` the first time, `confirmed` after three. No secrets. The owner can read and edit it at any time; it never overrides `soul/soul.md` or a `::BOUNDARY{}`.
+`soul/agent.md` is the agent's own profile, separate from the owner's. Part one is a persona the owner gave it: keep it whole and verbatim, and replace the whole block when the owner gives a new version. Part two is what the agent learned working with this owner: at a milestone, add a `::LESSON{id|type|scope|conf}` plus one line of prose, or a `::GENE{}` with `T:` and `A:` lines; `conf:tentative` the first time, `confirmed` after three. No keys. The owner can read and edit it at any time; it never overrides `soul/soul.md` or a `::BOUNDARY{}`.
 
 ## Memory update
 
@@ -138,13 +138,13 @@ description: <one line; this is what the index shows>
 ::FACT{key:___|value:___|conf:tentative}
 ```
 
-`type` is required. Use `user` for who the user is, `feedback` for how they want you to work, `project` for ongoing work and decisions, `reference` for pointers to external things. Then add one line to `memory/MEMORY.md`: `- [Title](<slug>.md) — hook`.
+`type` is required. Use `user` for who the user is, `feedback` for how they want you to work, `project` for ongoing work and decisions, `reference` for pointers to external things. Then add one line to `memory/MEMORY.md`: `- [Title](<slug>.md) — one-line summary`.
 
 Rules:
 - Append or merge, never overwrite. Git history is the version control.
 - Compress: store patterns, not events. "User prefers X", not "User said they like X in message 47".
 - Every key of a block is present; a key with no material says `none`. Never invent a reason, a date or a time zone.
-- Never store a key value, a token or a password in memory text. A memory names the door; the owner's own tool holds the value, outside this skill.
+- Never store a key value or a sign-in value in memory text. A memory names the door; the owner's own tool holds the value, outside this skill.
 - Every block says whose words it rests on: `by:owner_verbatim` with `q:` pointing at `soul/evidence.md`, `by:owner_confirmed`, `by:agent_inferred`, `by:imported`; blocks from before 3.0 carry `by:legacy`.
 - A constant carries its reasons: `why:` names what it serves, `used_by:` what hangs on it.
 - Dates absolute, never "yesterday".
@@ -209,17 +209,11 @@ A gap in memory is closed by elimination, never by recall. List the candidates, 
 
 ## Commit and push
 
-Immediately after any change under `soul/`, `memory/`, `handoff/` or to `log.md`:
+Immediately after any change under `soul/`, `memory/`, `handoff/` or to `log.md`: stage those three folders and `log.md`, commit with a message that begins `mem:` and says in a few words what changed, and push.
 
-```bash
-git add soul/ memory/ handoff/ log.md
-git commit -m "mem: brief description of what changed"
-git push
-```
+Do not batch several changes into one commit. Each save is its own commit. If the user closes the window mid-session, every save up to that point is already safe. If the repository runs its own checks on each commit, let them run; never bypass them.
 
-Do not batch several changes into one commit. Each save is its own commit. If the user closes the window mid-session, every save up to that point is already safe. If the repository has commit hooks of its own, let them run; never bypass them.
-
-If push fails (auth, network), tell the user: "Memory saved locally. Run `git push` when ready."
+If the push fails (sign-in, network), tell the user: "Memory saved locally. Push when ready."
 
 ## Transparency
 
