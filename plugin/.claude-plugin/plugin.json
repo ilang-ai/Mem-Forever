@@ -18,5 +18,6 @@
     "portable",
     "git",
     "ilang"
-  ]
+  ],
+  "icon": ".claude-plugin/icon.png"
 }
