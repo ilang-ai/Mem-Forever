@@ -19,5 +19,9 @@
     "git",
     "ilang"
   ],
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://ilang.ai/privacy/",
+  "termsOfServiceUrl": "https://ilang.ai/terms/",
+  "supportUrl": "https://github.com/ilang-ai/Mem-Forever/issues",
+  "documentationUrl": "https://github.com/ilang-ai/Mem-Forever#readme"
 }
