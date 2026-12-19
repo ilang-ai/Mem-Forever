@@ -158,14 +158,15 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "2.3"
+VERSION = "2.4"
 GENERATED_BY = f"brain.py/{VERSION}"
 OKF_VERSION = "0.2"
 OKF_DIRS = ("soul", "memory", "handoff")
 OKF_EXEMPT = {"memory/MEMORY.md"}  # Claude Code 原生索引，原样保留，不按 OKF 文件检查
 BYTE_LIMITS = {"BRAIN.md": 2000, "rules/GRAMMAR-CARD.md": 2000}
 SCAN_SKIP_DIRS = {".git", "__pycache__"}
-SCAN_SKIP_SUFFIX = {".age", ".png", ".jpg", ".jpeg", ".gif", ".pdf", ".zip", ".tar", ".gz", ".7z"}
+SCAN_SKIP_SUFFIX = {".age", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".eot",
+                    ".mp3", ".mp4", ".webm", ".wav", ".ogg", ".pdf", ".zip", ".tar", ".gz", ".7z"}
 FENCE = "---"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 KEY_RE = re.compile(r"^([^\s#\-][^:]*?)\s*:(?:\s+(.*))?$")
