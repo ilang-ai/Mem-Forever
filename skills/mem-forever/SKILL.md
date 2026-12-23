@@ -252,7 +252,7 @@ A gap in memory is closed by elimination, never by recall. List the candidates, 
 
 ## Decay
 
-- A tentative block not seen for 30 days: removed (`brain.py provenance repair`).
+- An agent-sourced tentative block not seen for 30 days: removed (`brain.py provenance repair`). An owner-sourced one (`by:owner_verbatim`, `owner_confirmed` or `legacy`) is not touched by age; only a tombstone removes it.
 - An agent-sourced confirmed block not seen for 90 days: back to tentative; 30 more days, removed. Owner-sourced blocks never decay.
 - A constant with no `why:` and nothing pointing at it: dead, removed after 90 days (`brain.py verify`).
 - A ledger row unverified for 90 days: stale, re-verified at the next session start; never removed on its own.
@@ -289,7 +289,7 @@ Once per clone, `python -X utf8 tools/brain.py init .` writes `env/pepper` and t
 
 ## Coming from 2.1
 
-Once, the owner runs `python -X utf8 tools/brain.py migrate-2to3`: the vault bundle becomes ledger rows under `env/`, every block gets `by:legacy`, and `brain.py install` writes the hooks. Legacy boundaries, `A:` lines and decisions keep the owner's authority; legacy facts and lessons decay as agent-sourced. Fill `verify` and `recover` on each row, run `ledger verify all`, commit `mem: migrate 2.1 to 3.0`.
+Once, the owner runs `python -X utf8 tools/brain.py migrate-2to3`: the vault bundle becomes ledger rows under `env/`, every block gets `by:legacy`, and `brain.py install` writes the hooks. Legacy boundaries, `A:` lines and decisions keep the owner's authority, and so do legacy facts and lessons: `by:legacy` is an owner source, nothing with it decays, a tombstone removes one. Fill `verify` and `recover` on each row, run `ledger verify all`, commit `mem: migrate 2.1 to 3.0`.
 
 ## Coming from 1.0
 

@@ -158,7 +158,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "2.4"
+VERSION = "2.5"
 GENERATED_BY = f"brain.py/{VERSION}"
 OKF_VERSION = "0.2"
 OKF_DIRS = ("soul", "memory", "handoff")
@@ -3881,7 +3881,7 @@ def provenance_scan(repo: Path, transcript: Path | None = None) -> tuple[list[di
                     violations.append({"file": rel, "line": n, "kind": kind, "text": b["raw"], "rule": "confirmed_without_three_days", "by": by})
             age = _days_since(kv.get("last", ""))
             if age is not None and kind in ("FACT", "LESSON", "EXCLUDE"):
-                if kv.get("conf") == "tentative" and age > TENTATIVE_TTL:
+                if kv.get("conf") == "tentative" and by not in OWNER_SOURCES and age > TENTATIVE_TTL:
                     decays.append({"file": rel, "line": n, "kind": kind, "text": b["raw"], "rule": "tentative_expired", "by": by})
                 elif kv.get("conf") == "confirmed" and by not in OWNER_SOURCES and age > CONFIRMED_AGENT_TTL:
                     decays.append({"file": rel, "line": n, "kind": kind, "text": b["raw"], "rule": "agent_confirmed_stale", "by": by})
