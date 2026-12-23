@@ -326,6 +326,35 @@ class BrainTests(unittest.TestCase):
         self.assertIn("key:stale_confirmed|value:v|conf:tentative|by:agent_inferred|seen:3|last:2026-11-08", s)
         self.assertIn("key:owner|value:v|conf:confirmed|by:legacy|last:2026-01-01", s)
 
+    def test_t25_owner_sourced_tentative_blocks_do_not_expire(self):
+        # brain.py 2.5: the tentative branch of provenance_scan tests by: like the branch under it. Before, every
+        # tentative FACT, LESSON or EXCLUDE older than TENTATIVE_TTL was removed whatever its source, and the repair
+        # still printed that nothing owner-sourced was touched.
+        from datetime import datetime, timedelta
+        old = (datetime.now() - timedelta(days=brain.TENTATIVE_TTL + 1)).strftime("%Y-%m-%d")
+        t = self.tmp / "s.jsonl"
+        t.write_text('{"type":"user","message":{"role":"user","content":"这条是主人原话"}}\n', encoding="utf-8")
+        r = self.cli("evidence", "add", "这条是主人原话", "--transcript", str(t))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        q = re.search(r"q:([0-9a-f]{8})", r.stdout).group(1)
+        self.write("memory/m.md", "---\ntype: project\nname: m\ndescription: t\n---\n"
+                   f"::FACT{{key:f_verbatim|value:v|conf:tentative|last:{old}|by:owner_verbatim|q:{q}}}\n"
+                   f"::FACT{{key:f_confirmed|value:v|conf:tentative|last:{old}|by:owner_confirmed}}\n"
+                   f"::FACT{{key:f_legacy|value:v|conf:tentative|last:{old}|by:legacy}}\n"
+                   f"::FACT{{key:f_agent|value:v|conf:tentative|last:{old}|by:agent_inferred}}\n")
+        rc, out = quiet(brain.cmd_provenance, self.repo, "check", None, False)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(out.count("DECAY"), 1, out)
+        self.assertIn("f_agent", out)
+        rc, out = quiet(brain.cmd_provenance, self.repo, "repair", None, False)
+        self.assertEqual(rc, 0, out)
+        s = self.read("memory/m.md")
+        self.assertIn("key:f_verbatim|", s)
+        self.assertIn("key:f_confirmed|", s)
+        self.assertIn("key:f_legacy|", s)
+        self.assertNotIn("key:f_agent|", s)
+        self.assertIn("1 change(s) applied", out)
+
     # ---- review and the gate
     def commit_all(self, msg):
         run(["git", "add", "-A"], self.repo)

@@ -2,6 +2,10 @@
 
 One `## YYYY-MM-DD` section per day, newest first, prose bullets (OKF v0.2 reserved file). Record changes to the layout, rules and tools here. Memories go to `memory/`, progress goes to `handoff/CURRENT.md`.
 
+## 2026-12-23
+
+- Mem-Forever 3.4.1, `tools/brain.py` 2.5: the expiry rule tests the source. `provenance_scan` marked every `conf:tentative` FACT, LESSON or EXCLUDE older than TENTATIVE_TTL as `tentative_expired` without reading `by:`, `provenance repair` removed it, and the summary line still said nothing owner-sourced was touched; found on an AI-Brain copy of 2026-12-20, reproduced on main with four tentative facts 31 days old, one source each, all four gone. The tentative branch now carries the same test as the branch under it, `by not in OWNER_SOURCES`; `test_t25` keeps the four blocks: three stay, `agent_inferred` goes. The Decay bullet and the Coming-from-2.1 sentence of the skill (and so the five instruction files, the Hermes skill copy and the plugin skill) now say so; the Hermes engine copy is the same file, byte for byte.
+
 ## 2026-12-19
 
 - `tools/brain.py` 2.4: the secret scan now skips `.webp`, `.avif`, `.ico`, `.woff`, `.woff2`, `.ttf`, `.otf`, `.eot`, `.mp3`, `.mp4`, `.webm`, `.wav` and `.ogg` like the image and archive formats it already skipped, instead of warning "not UTF-8, skipped by secret scan" once per file. Cause: a brain that carries a site's assets (DeepSeekHarness, 2026-12-19, a fresh install) showed 23 such warnings on `brain.py check` with nothing wrong. No change to the layout or the rules.

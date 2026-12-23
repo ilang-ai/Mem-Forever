@@ -1,7 +1,7 @@
 ---
 name: mem-forever
 description: "Every AI tool forgets you. This one doesn't. Ever. One Git repository is the user's agent brain: a profile, one file per memory, a hand-off note that says where the last session stopped, and a log of the owner's words. Load this skill whenever the workspace holds a Mem-Forever brain (BRAIN.md and handoff/CURRENT.md at the root, or the user names their brain repository), when the user asks you to remember, recall, save notes, hand off, or pick up where another session or another tool left off. It reads the brain at the start, judges each next item before acting, saves a memory the moment it is learned, updates the hand-off at every milestone, and commits every save. It never reads, writes or prints a key."
-version: 3.4.0
+version: 3.4.1
 author: iLang Inc.
 license: MIT
 ---
@@ -200,7 +200,7 @@ A gap in memory is closed by elimination, never by recall. List the candidates, 
 - An explicit rejection by the owner: add an `A:` anti-pattern line in soul.md with `by:owner_verbatim|q:`.
 - A one-off event: `memory/` only, not soul.md.
 - A lesson that holds across two projects, each resting on the owner's words, may become an `A:` line under a global `::GENE{}` in soul.md; the lesson file stays. An agent-inferred lesson never becomes an `A:` line.
-- A tentative block not seen for 30 days is removed; an agent-sourced confirmed block not seen for 90 days goes back to tentative, and 30 more days removes it. Owner-sourced blocks never decay.
+- An agent-sourced tentative block not seen for 30 days is removed; an agent-sourced confirmed block not seen for 90 days goes back to tentative, and 30 more days removes it. Owner-sourced blocks (`by:owner_verbatim`, `owner_confirmed`, `legacy`) never decay; only a tombstone removes one.
 - Two traits that contradict: split them by context with a `when:` condition. Boundaries never split and never carry `when:`.
 
 ## Conflict resolution
