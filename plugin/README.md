@@ -10,16 +10,17 @@ One skill, `mem-forever`, that teaches Claude the reading and writing discipline
 
 - at the start of a session, read the hand-off note, the profile and the memory index, and say in two sentences what was done, what comes next and what is unverified;
 - judge each next item before acting on it: a boundary stops it, missing evidence asks one question, the owner's call waits;
-- save a memory the moment it is learned, one file each, and commit every save;
+- prepare a memory the moment it is learned, one file each, and ask before every save and every upload;
 - update the hand-off at every milestone, before the context is compacted and at the end of a session;
 - review a hand-off that another model wrote before merging it;
+- set up a new brain from plain Markdown files, in the folder you choose, after you say yes;
 - never say "DNA" or "gene" to the user; say "I saved some notes".
 
-The plugin ships Markdown only: no automatic triggers, no code, no server. It never reads, writes or prints a key or a sign-in value of any kind; the owner's keys stay with the owner's own tooling, outside this plugin.
+The plugin is complete in itself: everything a brain needs is written in the skill, and Claude writes every file by hand. It ships Markdown only: no automatic triggers, no code, no server, no setup step outside the plugin. It never reads, writes or prints a key or a sign-in value of any kind.
 
-## Getting a brain
+## Where the brain lives
 
-Create a private repository of your own from [ilang-ai/Mem-Forever](https://github.com/ilang-ai/Mem-Forever) and follow its BRAIN.md. The plugin reads and writes an existing brain; it does not create one, and it never makes a repository public.
+A brain is a folder of plain Markdown files, best kept as a private repository of your own. If you have none, the skill offers to create one where you say, and writes each file itself. Nothing is written to your files, and nothing is sent to a remote copy, before you have said yes to that save or that upload. The plugin never makes a repository public.
 
 ## License
 

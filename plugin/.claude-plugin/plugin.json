@@ -2,7 +2,7 @@
   "name": "mem-forever",
   "displayName": "Mem-Forever by iLang Inc.",
   "version": "3.4.1",
-  "description": "Every AI tool forgets you. This one doesn't. Ever. One Git repository is your agent brain: a profile, one file per memory, a hand-off note that says where the last session stopped, and a log of your own words. Any session, in any tool, reads the brain first and picks up where the last one left off. Markdown only: no automatic triggers, no code, no keys.",
+  "description": "Every AI tool forgets you. This one doesn't. Ever. One Git repository is your agent brain: a profile, one file per memory, a hand-off note that says where the last session stopped, and a log of your own words. Any session, in any tool, reads the brain first and picks up where the last one left off. Complete in itself: it sets up a new brain from plain Markdown with your yes, asks before every save and every upload, and needs nothing outside this plugin. Markdown only: no automatic triggers, no code, no keys.",
   "author": {
     "name": "iLang Inc.",
     "url": "https://ilang.ai"
@@ -24,5 +24,5 @@
   "privacyPolicyUrl": "https://ilang.ai/privacy/",
   "termsOfServiceUrl": "https://ilang.ai/terms/",
   "supportUrl": "https://github.com/ilang-ai/Mem-Forever/issues",
-  "documentationUrl": "https://github.com/ilang-ai/Mem-Forever#readme"
+  "documentationUrl": "https://github.com/ilang-ai/Mem-Forever/blob/main/plugin/README.md"
 }
